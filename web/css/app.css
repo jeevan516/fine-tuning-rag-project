@@ -35,8 +35,8 @@ button, input, select { font: inherit; color: inherit; }
 .demo-banner strong { color: var(--warn); }
 
 /* layout: full width with comfortable padding */
-main { flex: 1 1 auto; width: 100%; padding: var(--sp-4); display: grid; gap: var(--sp-4); align-content: start; }
-.view { display: grid; gap: var(--sp-4); min-width: 0; }
+main { grid-template-columns: minmax(0, 1fr); flex: 1 1 auto; width: 100%; padding: var(--sp-4); display: grid; gap: var(--sp-4); align-content: start; }
+.view { grid-template-columns: minmax(0, 1fr); display: grid; gap: var(--sp-4); min-width: 0; }
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: var(--sp-4); min-width: 0; }
 .panel > header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--sp-1) var(--sp-3); margin-bottom: var(--sp-3); }
 .panel > header h2, .panel > header h3 { margin: 0; }
@@ -131,7 +131,7 @@ main { flex: 1 1 auto; width: 100%; padding: var(--sp-4); display: grid; gap: va
 }
 
 /* benchmark */
-.verdict-card { display: grid; grid-template-columns: auto 1fr; gap: var(--sp-4); align-items: start; }
+.verdict-card { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--sp-4); align-items: start; }
 .verdict-pill { font: 800 var(--fs-xl)/1 var(--display); letter-spacing: 0.04em; padding: var(--sp-3) var(--sp-4); border-radius: var(--radius); border: 3px solid var(--warn); color: var(--warn); background: var(--warn-soft); }
 .verdict-pill.keep { border-color: var(--good); color: var(--good); background: var(--good-soft); }
 .verdict-pill.reject { border-color: var(--bad); color: var(--bad); background: var(--bad-soft); }
@@ -216,7 +216,7 @@ footer { padding: var(--sp-3) var(--sp-4); color: var(--ink-2); font-size: var(-
 @media (max-width: 820px) {
   main { padding: var(--sp-3); }
   .twins { grid-template-columns: 1fr; }
-  .verdict-card { grid-template-columns: 1fr; }
+  .verdict-card { grid-template-columns: minmax(0, 1fr); }
   .case > summary { grid-template-columns: 1fr auto; }
   .case > summary .hide-sm { display: none; }
   .top-in { gap: var(--sp-2); padding: var(--sp-2) var(--sp-3); }
