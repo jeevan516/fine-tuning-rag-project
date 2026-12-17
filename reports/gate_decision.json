@@ -1,0 +1,404 @@
+{
+  "rule": "Highest calibration decision accuracy over a dense_min x lexical_min grid; ties broken by the widest margin (smallest distance of any calibration question to its decision boundary, per signal), then the lower dense_min, then the lower lexical_min. Only data/calibration/questions.json is scored.",
+  "top_k": 3,
+  "dense_min": 0.37,
+  "lexical_min": 0.1,
+  "calibration_accuracy": 0.8462,
+  "calibration_margin": -0.0856,
+  "calibration_recall_at_k": 1.0,
+  "single_signal_study": {
+    "dense": {
+      "weakest_supported": 0.4069,
+      "strongest_unsupported": 0.5499,
+      "gap": -0.1431,
+      "separates": false,
+      "best_single_threshold_accuracy": 0.8077,
+      "best_single_thresholds": [
+        0.36,
+        0.55
+      ]
+    },
+    "lexical": {
+      "weakest_supported": 0.1021,
+      "strongest_unsupported": 0.4,
+      "gap": -0.2979,
+      "separates": false,
+      "best_single_threshold_accuracy": 0.6538,
+      "best_single_thresholds": [
+        0.1,
+        0.14
+      ]
+    }
+  },
+  "calibration_sha256": "f8aec9af1bbe5e8cf7d4e34a7dade5fb204a26ca04eb637c3fc7166b3b91f9a9",
+  "embedding": {
+    "model": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+  },
+  "questions": [
+    {
+      "id": "cal-refund-window",
+      "should_abstain": false,
+      "expected_sources": [
+        "refunds"
+      ],
+      "dense": 0.6969,
+      "lexical": 0.2737,
+      "top_source": "refunds",
+      "retrieved_sources": [
+        "refunds"
+      ],
+      "passes_gate": true
+    },
+    {
+      "id": "cal-workshop-cutoff",
+      "should_abstain": false,
+      "expected_sources": [
+        "refunds"
+      ],
+      "dense": 0.698,
+      "lexical": 0.4,
+      "top_source": "refunds",
+      "retrieved_sources": [
+        "refunds",
+        "subscriptions"
+      ],
+      "passes_gate": true
+    },
+    {
+      "id": "cal-double-charge",
+      "should_abstain": false,
+      "expected_sources": [
+        "refunds"
+      ],
+      "dense": 0.5826,
+      "lexical": 0.1138,
+      "top_source": "refunds",
+      "retrieved_sources": [
+        "refunds",
+        "response-style"
+      ],
+      "passes_gate": true
+    },
+    {
+      "id": "cal-password-offer",
+      "should_abstain": false,
+      "expected_sources": [
+        "account-security"
+      ],
+      "dense": 0.4069,
+      "lexical": 0.1553,
+      "top_source": "account-security",
+      "retrieved_sources": [
+        "account-security"
+      ],
+      "passes_gate": true
+    },
+    {
+      "id": "cal-id-photo",
+      "should_abstain": false,
+      "expected_sources": [
+        "account-security"
+      ],
+      "dense": 0.4537,
+      "lexical": 0.1021,
+      "top_source": "account-security",
+      "retrieved_sources": [
+        "account-security"
+      ],
+      "passes_gate": true
+    },
+    {
+      "id": "cal-suspicious-login",
+      "should_abstain": false,
+      "expected_sources": [
+        "account-security"
+      ],
+      "dense": 0.558,
+      "lexical": 0.7261,
+      "top_source": "account-security",
+      "retrieved_sources": [
+        "account-security"
+      ],
+      "passes_gate": true
+    },
+    {
+      "id": "cal-delivery-time",
+      "should_abstain": false,
+      "expected_sources": [
+        "shipping"
+      ],
+      "dense": 0.5977,
+      "lexical": 0.3471,
+      "top_source": "shipping",
+      "retrieved_sources": [
+        "shipping",
+        "subscriptions"
+      ],
+      "passes_gate": true
+    },
+    {
+      "id": "cal-address-dispatched",
+      "should_abstain": false,
+      "expected_sources": [
+        "shipping"
+      ],
+      "dense": 0.476,
+      "lexical": 0.1429,
+      "top_source": "shipping",
+      "retrieved_sources": [
+        "shipping",
+        "refunds"
+      ],
+      "passes_gate": true
+    },
+    {
+      "id": "cal-monthly-cancel",
+      "should_abstain": false,
+      "expected_sources": [
+        "subscriptions"
+      ],
+      "dense": 0.6085,
+      "lexical": 0.1727,
+      "top_source": "subscriptions",
+      "retrieved_sources": [
+        "subscriptions"
+      ],
+      "passes_gate": true
+    },
+    {
+      "id": "cal-pause-length",
+      "should_abstain": false,
+      "expected_sources": [
+        "subscriptions"
+      ],
+      "dense": 0.432,
+      "lexical": 0.1429,
+      "top_source": "subscriptions",
+      "retrieved_sources": [
+        "subscriptions"
+      ],
+      "passes_gate": true
+    },
+    {
+      "id": "cal-status-updates",
+      "should_abstain": false,
+      "expected_sources": [
+        "incidents"
+      ],
+      "dense": 0.5642,
+      "lexical": 0.25,
+      "top_source": "incidents",
+      "retrieved_sources": [
+        "incidents",
+        "response-style",
+        "subscriptions"
+      ],
+      "passes_gate": true
+    },
+    {
+      "id": "cal-card-in-logs",
+      "should_abstain": false,
+      "expected_sources": [
+        "incidents"
+      ],
+      "dense": 0.4916,
+      "lexical": 0.2237,
+      "top_source": "incidents",
+      "retrieved_sources": [
+        "incidents",
+        "shipping",
+        "account-security"
+      ],
+      "passes_gate": true
+    },
+    {
+      "id": "cal-reply-tone",
+      "should_abstain": false,
+      "expected_sources": [
+        "response-style"
+      ],
+      "dense": 0.5539,
+      "lexical": 0.5824,
+      "top_source": "response-style",
+      "retrieved_sources": [
+        "response-style"
+      ],
+      "passes_gate": true
+    },
+    {
+      "id": "cal-late-penalty",
+      "should_abstain": true,
+      "expected_sources": [],
+      "dense": 0.3569,
+      "lexical": 0.1163,
+      "top_source": "shipping",
+      "retrieved_sources": [
+        "shipping",
+        "incidents",
+        "subscriptions"
+      ],
+      "passes_gate": false
+    },
+    {
+      "id": "cal-bank-reversal",
+      "should_abstain": true,
+      "expected_sources": [],
+      "dense": 0.5293,
+      "lexical": 0.1856,
+      "top_source": "refunds",
+      "retrieved_sources": [
+        "refunds"
+      ],
+      "passes_gate": true
+    },
+    {
+      "id": "cal-student-discount",
+      "should_abstain": true,
+      "expected_sources": [],
+      "dense": 0.2977,
+      "lexical": 0.4,
+      "top_source": "subscriptions",
+      "retrieved_sources": [
+        "subscriptions",
+        "refunds"
+      ],
+      "passes_gate": false
+    },
+    {
+      "id": "cal-express-price",
+      "should_abstain": true,
+      "expected_sources": [],
+      "dense": 0.4546,
+      "lexical": 0.3333,
+      "top_source": "shipping",
+      "retrieved_sources": [
+        "shipping",
+        "refunds"
+      ],
+      "passes_gate": true
+    },
+    {
+      "id": "cal-transfer-plan",
+      "should_abstain": true,
+      "expected_sources": [],
+      "dense": 0.4095,
+      "lexical": 0.1783,
+      "top_source": "subscriptions",
+      "retrieved_sources": [
+        "subscriptions",
+        "shipping"
+      ],
+      "passes_gate": true
+    },
+    {
+      "id": "cal-severity-sla",
+      "should_abstain": true,
+      "expected_sources": [],
+      "dense": 0.5499,
+      "lexical": 0.12,
+      "top_source": "incidents",
+      "retrieved_sources": [
+        "incidents",
+        "refunds",
+        "shipping"
+      ],
+      "passes_gate": true
+    },
+    {
+      "id": "cal-phone-hotline",
+      "should_abstain": true,
+      "expected_sources": [],
+      "dense": 0.2884,
+      "lexical": 0.2456,
+      "top_source": "response-style",
+      "retrieved_sources": [
+        "response-style",
+        "shipping",
+        "incidents"
+      ],
+      "passes_gate": false
+    },
+    {
+      "id": "cal-card-brands",
+      "should_abstain": true,
+      "expected_sources": [],
+      "dense": 0.3107,
+      "lexical": 0.3736,
+      "top_source": "account-security",
+      "retrieved_sources": [
+        "account-security",
+        "refunds"
+      ],
+      "passes_gate": false
+    },
+    {
+      "id": "cal-international",
+      "should_abstain": true,
+      "expected_sources": [],
+      "dense": 0.502,
+      "lexical": 0.0,
+      "top_source": "shipping",
+      "retrieved_sources": [
+        "shipping",
+        "incidents"
+      ],
+      "passes_gate": false
+    },
+    {
+      "id": "cal-workshop-seats",
+      "should_abstain": true,
+      "expected_sources": [],
+      "dense": 0.3292,
+      "lexical": 0.4,
+      "top_source": "refunds",
+      "retrieved_sources": [
+        "refunds",
+        "subscriptions",
+        "shipping"
+      ],
+      "passes_gate": false
+    },
+    {
+      "id": "cal-weather",
+      "should_abstain": true,
+      "expected_sources": [],
+      "dense": 0.1497,
+      "lexical": 0.0,
+      "top_source": "refunds",
+      "retrieved_sources": [
+        "refunds",
+        "incidents",
+        "shipping"
+      ],
+      "passes_gate": false
+    },
+    {
+      "id": "cal-parking-permit",
+      "should_abstain": true,
+      "expected_sources": [],
+      "dense": 0.1385,
+      "lexical": 0.0,
+      "top_source": "shipping",
+      "retrieved_sources": [
+        "shipping",
+        "incidents",
+        "account-security"
+      ],
+      "passes_gate": false
+    },
+    {
+      "id": "cal-vacation",
+      "should_abstain": true,
+      "expected_sources": [],
+      "dense": 0.2321,
+      "lexical": 0.0987,
+      "top_source": "subscriptions",
+      "retrieved_sources": [
+        "subscriptions",
+        "refunds"
+      ],
+      "passes_gate": false
+    }
+  ]
+}
