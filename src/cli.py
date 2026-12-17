@@ -229,3 +229,19 @@ def track() -> None:
     trace = json.loads((settings.reports_dir / "evaluation_trace.json").read_text("utf-8"))
     runs = log_benchmark(trace, Tracker())
     click.echo(f"mlflow runs logged: {len(runs)}")
+
+
+@main.command()
+@click.option("--host", default=None, help="Bind address (default 127.0.0.1, or $HOST).")
+@click.option("--port", type=int, default=None, help="Port (default 8828, or $PORT).")
+def serve(host: str | None, port: int | None) -> None:
+    """Run Twin Desk, the web app (models load on the first live question)."""
+    import os
+
+    if host:
+        os.environ["HOST"] = host
+    if port:
+        os.environ["PORT"] = str(port)
+    from .server import run
+
+    run()

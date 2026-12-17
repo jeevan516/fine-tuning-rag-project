@@ -1,0 +1,130 @@
+/* Twin Desk design tokens. Light is the default; dark follows the system or the toggle (data-theme). */
+@font-face { font-family: "Bricolage Grotesque"; src: url("../assets/fonts/bricolage-grotesque-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url("../assets/fonts/figtree-latin-wght-normal.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
+@font-face { font-family: "DM Mono"; src: url("../assets/fonts/dm-mono-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "DM Mono"; src: url("../assets/fonts/dm-mono-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+
+:root {
+  color-scheme: light;
+  /* surfaces and ink */
+  --bg: #f6f3f7;
+  --surface: #ffffff;
+  --surface-2: #efeaf2;
+  --ink: #1d1824;
+  --ink-2: #51475c;
+  --line: #ddd5e3;
+  --line-strong: #b9aec4;
+  --nav: #1e1428;
+  --nav-ink: #f4eef8;
+  --nav-dim: #c9bdd5;
+  /* the two systems: blue = baseline, raspberry = adapter (validated pair, see DESIGN.md) */
+  --base: #2b64c4;
+  --base-ink: #1f4fa3;
+  --base-soft: #e6eefb;
+  --lora: #c2185b;
+  --lora-ink: #a3134f;
+  --lora-soft: #fbe6ee;
+  --accent: #a3134f;
+  --accent-ink: #ffffff;
+  --focus: #1f4fa3;
+  /* status (always with a symbol or a word) */
+  --good: #17663f;
+  --good-soft: #e1f3e8;
+  --warn: #8a5300;
+  --warn-soft: #fbefd6;
+  --bad: #b3261e;
+  --bad-soft: #fbe5e3;
+  /* chart classes for the gate scatter: supported vs unsupported questions */
+  --c-sup: #0f7a5a;
+  --c-unsup: #b45309;
+  --grid: #e7e0ec;
+  /* type */
+  --font: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --display: "Bricolage Grotesque", "Figtree", system-ui, sans-serif;
+  --mono: "DM Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: 1.75rem;
+  --fs-2xl: 2.5rem;
+  /* 8 px spacing scale */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 16px;
+  --sp-4: 24px;
+  --sp-5: 32px;
+  --sp-6: 48px;
+  --radius: 8px;
+  --shadow: 0 1px 2px rgb(29 24 36 / 0.08), 0 4px 16px rgb(29 24 36 / 0.06);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #130d18;
+  --surface: #1b1420;
+  --surface-2: #261c2d;
+  --ink: #f1eaf5;
+  --ink-2: #b9aac6;
+  --line: #382a42;
+  --line-strong: #5a4868;
+  --nav: #0d0812;
+  --base: #6a96ea;
+  --base-ink: #8fb2f4;
+  --base-soft: #1c2740;
+  --lora: #ec5a97;
+  --lora-ink: #f58ab6;
+  --lora-soft: #3a1829;
+  --accent: #ec5a97;
+  --accent-ink: #1b0612;
+  --focus: #9ec0ff;
+  --good: #5fd09a;
+  --good-soft: #14301f;
+  --warn: #f0b45a;
+  --warn-soft: #34260d;
+  --bad: #ff8d84;
+  --bad-soft: #3a1714;
+  --c-sup: #2aae83;
+  --c-unsup: #d6822a;
+  --grid: #2c2035;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 4px 16px rgb(0 0 0 / 0.3);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #130d18;
+    --surface: #1b1420;
+    --surface-2: #261c2d;
+    --ink: #f1eaf5;
+    --ink-2: #b9aac6;
+    --line: #382a42;
+    --line-strong: #5a4868;
+    --nav: #0d0812;
+    --base: #6a96ea;
+    --base-ink: #8fb2f4;
+    --base-soft: #1c2740;
+    --lora: #ec5a97;
+    --lora-ink: #f58ab6;
+    --lora-soft: #3a1829;
+    --accent: #ec5a97;
+    --accent-ink: #1b0612;
+    --focus: #9ec0ff;
+    --good: #5fd09a;
+    --good-soft: #14301f;
+    --warn: #f0b45a;
+    --warn-soft: #34260d;
+    --bad: #ff8d84;
+    --bad-soft: #3a1714;
+    --c-sup: #2aae83;
+    --c-unsup: #d6822a;
+    --grid: #2c2035;
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 4px 16px rgb(0 0 0 / 0.3);
+  }
+}
+
+/* Root size grows on very large screens so the full-width layout stays readable. */
+html { font-size: 100%; }
+@media (min-width: 1700px) { html { font-size: 106.25%; } }
+@media (min-width: 2200px) { html { font-size: 125%; } }
