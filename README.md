@@ -1,173 +1,98 @@
-# Fine-Tuning + RAG Project
+# Fine-Tuning + RAG: Northstar support assistant
 
-Use this repository as a **template** for your hybrid language-model
-project. Build an assistant for the fictional Northstar customer-support team
-that retrieves current policy evidence and uses a locally trained LoRA adapter to produce concise,
-evidence-aware replies. Create pull requests in your own copy even if you are
-working alone, and use them to track your progress.
+A hybrid assistant for the fictional Northstar support team: **retrieval** supplies current, citable policy
+evidence and a locally trained **LoRA adapter** shapes how a small model uses that evidence. The project
+measures whether the adapter is worth its cost against a plain RAG baseline on the same held-out cases.
 
-This assignment combines the earlier work on
-retrieval-augmented generation (RAG),
-vector search, and parameter-efficient fine-tuning.
-It follows the earlier strategy lesson by turning the selected hybrid pattern
-into an assessed implementation with a real local fine-tuning run and a
-measured comparison against a baseline RAG system.
+The own implementation lives in [`src/`](src/); [`solution/`](solution/README.md) is the untouched course reference.
+The assignment text is in [project-description.md](project-description.md).
 
-## Learning Objectives
-
-By the end of this repository, you should be able to:
-
-- Build a hybrid RAG + LoRA system with a real, locally trained adapter.
-- Benchmark the hybrid system against a baseline RAG pipeline on the same
-  held-out cases.
-- Separate retrieval quality from answer relevance, faithfulness, response
-  style, and abstention behavior.
-- Decide whether adaptation adds enough value to justify its training,
-  deployment, and maintenance cost.
-
-## Learning Path
+## Architecture
 
 ```mermaid
 flowchart LR
-    A["Policy sources"] --> B["Chunk, embed, and index"]
-    C["Training examples"] --> D["Train LoRA adapter"]
-    Q["Held-out question"] --> E["Retrieve current evidence"]
-    B --> E
-    E --> F["Baseline RAG"]
-    E --> G["Hybrid RAG + LoRA"]
-    D --> G
-    F --> H["Shared evaluation"]
-    G --> H
-    H --> I["Decision report"]
+    KB["data/knowledge_base/*.md"] --> CH["paragraph chunks<br/>id, title, position, text"]
+    CH --> EMB["MiniLM embeddings<br/>(pinned revision)"] --> QD[("Qdrant local<br/>cosine")]
+    Q["question"] --> QD
+    QD --> GATE{"answerability gate<br/>cosine AND lexical support<br/>(frozen on calibration set)"}
+    CAL["data/calibration/questions.json"] -. "choose + freeze thresholds" .-> GATE
+    GATE -- "insufficient" --> ABS["abstained<br/>(no model call)"]
+    GATE -- "sufficient: same evidence + prompt" --> RB["rag-base<br/>SmolLM2-135M"]
+    GATE -- "sufficient: same evidence + prompt" --> RL["rag-lora<br/>SmolLM2-135M + adapter"]
+    TR["data/training/*.jsonl<br/>(near-duplicates of eval removed)"] --> LORA["PEFT LoRA training<br/>loss on answer tokens"] --> RL
+    RB --> CIT{"citations all retrieved?"}
+    RL --> CIT
+    CIT -- yes --> ANS["answered"]
+    CIT -- no --> REJ["rejected"]
+    ANS --> EV["shared benchmark<br/>+ evaluation_report.md"]
+    REJ --> EV
+    ABS --> EV
 ```
 
-| File / Folder | Description |
-|---|---|
-| [**Project Description**](project-description.md) | Scenario, milestones, deliverables, and acceptance checklist. |
+Statuses: `answered` (valid retrieved citations), `abstained` (gate or model fallback), `rejected` (uncited or
+fabricated citation). Greedy decoding, same prompt and evidence for both systems; only the adapter differs.
 
-### Additional Folders and Files
-
-| File / Folder | Description |
-|---|---|
-| [**data/knowledge_base**](data/knowledge_base/) | Approved support policies the assistant may cite. |
-| [**data/training**](data/training/) | Example support replies for training the LoRA adapter. |
-| [**data/evaluation**](data/evaluation/) | Labeled questions for benchmarking both systems. |
-| [**solution**](solution/README.md) | Runnable reference implementation and tests. Inspect after attempting the project. |
-| [**.env.example**](.env.example) | Local model and retrieval configuration template. |
-| [**pyproject.toml**](pyproject.toml) | Project configuration and dependencies. |
-| [**uv.lock**](uv.lock) | Dependency lock file. |
-
-## Setup
-
-Use [uv](https://docs.astral.sh/uv/getting-started/installation/) 0.13.5 or newer
-and Python 3.13.17 or a newer 3.13 patch release, as defined in
-[`.python-version`](.python-version).
-
-> [!NOTE]
-> Throughout these steps, text in angle brackets like `<repo-name>` is a **placeholder**. Replace it, including the `< >` brackets, with your own value. For example, `cd <repo-name>` becomes `cd mle-finetuning-rag-project`.
-
-### 1. Create the Repository from the Template
-
-Click **Use this template** on GitHub.
-
-When creating the repository:
-
-- Set yourself as the **Owner**
-- Choose a repository name
-- Disable **Include all branches**
-- Click **Create repository**
-
-> [!IMPORTANT]
-> If you are working in pairs or groups, only **one person** should complete this step.
-
----
-
-### 2. Add Collaborators (Pairs/Groups Only)
-
-If working with teammates:
-
-1. Open the repository on GitHub
-2. Go to **Settings → Collaborators**
-3. Add your teammates as collaborators
-4. Share the repository link with your team
-
-Teammates should accept the invitation before continuing.
-
----
-
-### 3. Clone the Repository
-
-Copy the SSH URL from the **Code** button on GitHub, then run:
+## Commands
 
 ```bash
-git clone <copied-ssh-url>
-```
-
-The copied SSH URL will look like `git@github.com:<your-username>/<repo-name>.git`.
-
----
-
-### 4. Move into the Project Folder and Install Dependencies
-
-The command below installs all dependencies and creates a virtual environment in `.venv/`.
-
-```bash
-cd <repo-name>
 uv sync
+cp .env.example .env                    # optional: GROQ_API_KEY (judge), MLFLOW_TRACKING_URI
+
+uv run python -m src inspect-data       # validate sources / training / evaluation / calibration, leakage audit
+uv run python -m src index              # build Qdrant index, show chunks and supported vs unsupported retrieval
+uv run python -m src calibrate          # show gate calibration; --freeze writes reports/gate_decision.json; --check re-verifies
+uv run python -m src train              # real LoRA training on CPU -> artifacts/support-lora-adapter (git-ignored)
+uv run python -m src ask "Can an annual subscription receive a partial refund after 45 days?"
+uv run python -m src evaluate           # shared benchmark -> reports/evaluation_report.md + evaluation_trace.json
+uv run python -m src evaluate --judge   # adds the separate Groq LLM-judge metric (skipped without a key)
+uv run python -m src evaluate --from-trace   # rebuild the report from the stored trace without running models
+uv run python -m src track              # log the trace to MLflow experiment fine-tuning-rag (no-op if unreachable)
+
+uv run pytest                           # offline, deterministic (fake embedder / scripted generator, clearly labelled)
+uv run ruff check .
 ```
 
-The first training and evaluation runs download the configured public models from the [Hugging Face Hub](https://huggingface.co/docs/hub/index). The reference solution uses local Sentence Transformers embeddings, Qdrant local mode, and SmolLM2 with PEFT. The default base and embedding model revisions are pinned. Set `BASE_MODEL_REVISION` or `EMBEDDING_REVISION` explicitly when changing models. No hosted service or API key is required. Keep generated adapters, vector storage, and evaluation traces out of Git.
+The first run downloads the pinned models from the Hugging Face Hub; no API key is needed for the main path.
+Training took about 16 minutes on a busy laptop CPU (no GPU).
 
----
+## What was built
 
-### 5. Set Up Environment Variables
+- **Data contracts**: required fields, cited ids exist, unique ids, evaluation separate from training with exact
+  and near-duplicate question checks. One supplied training example (`train-subscription-02`) is a near duplicate of
+  `eval-annual-refund` and is excluded from the effective training set; the supplied file is not edited.
+- **Retrieval**: paragraph chunks, `all-MiniLM-L6-v2`, Qdrant local mode, top-k 3.
+- **Answerability gate**: cosine similarity alone cannot separate near-domain unsupported questions, so the gate also
+  needs lexical evidence support (idf-weighted overlap of the question's content words with a retrieved chunk).
+  Both thresholds (0.37, 0.10) were chosen on 26 new calibration questions, never on evaluation cases, and frozen.
+- **Training**: PEFT LoRA (q_proj, v_proj, r 8, alpha 16) on SmolLM2-135M-Instruct, 460,800 of 134,975,808 parameters,
+  loss masked to answer tokens, full provenance record; generation refuses an adapter whose base model, revision or
+  training data differ.
+- **Evaluation**: retrieval once, then base-only, rag-base and rag-lora with a deterministic rubric, raw-vs-served
+  coverage, and an optional separate LLM judge.
 
-Copy the default local model and retrieval settings:
+## Results (14 held-out cases, copied from [reports/evaluation_report.md](reports/evaluation_report.md))
 
-```bash
-cp .env.example .env
-```
+Retrieval (shared): recall@3 1.000, MRR 1.000. The gate stopped 2 of 4 unsupported questions and passed 10 of 10 supported.
 
-The reference solution runs locally without a hosted API key. Keep the default settings for your first run; `.env` lets you change them later.
+| System | Coverage | Raw coverage | Faithfulness | Style | Decision acc. | Answered / abstained / rejected |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| base-only | 0.000 | 0.000 | 0.000 | 0.833 | 0.714 | 14 / 0 / 0 |
+| rag-base | 0.000 | 0.600 | 0.143 | 0.143 | 0.143 | 0 / 2 / 12 |
+| rag-lora | 0.100 | 0.650 | 0.357 | 0.429 | 0.357 | 4 / 2 / 8 |
 
-> [!CAUTION]
-> Never commit `.env`. It is git-ignored because environment files often hold secrets. Only `.env.example`, with placeholder or default values, belongs in the repository.
+## Conclusions
 
----
+- **Recommendation: revise.** The adapter wins one supported case and loses none, and more of its answers carry a valid
+  citation (8 rejections instead of 12). Raw content barely moves (coverage 0.600 to 0.650), so the gain is mostly
+  citation behaviour, not better answers. Training loss falling from 1.53 to 0.59 was not used in the decision.
+- Retrieval is not the bottleneck (recall and MRR 1.0). Answerability is: `eval-bank-chargeback` and
+  `eval-shipping-compensation` pass the frozen gate (no threshold chosen on calibration stopped such questions without
+  also stopping paraphrased supported ones), and both systems are asked to answer from the nearest weak match. The
+  adapter cannot fix that.
+- The 135M model with 15 training examples is a weak generator; some served adapter answers are cited but off-target.
+  The suggested next experiment (larger held-out set, several seeds, retrieval-shaped training contexts) is in the report.
 
-### 6. Open the Repository in VS Code
+## Course setup
 
-> [!NOTE]
-> Make sure you open VS Code from the project root so it automatically detects the environment created by `uv sync`.
-
-Launch VS Code in the project root folder:
-
-```bash
-code .
-```
-
-Select the Python interpreter in `.venv/` created by `uv sync`. Run the [reference solution commands](solution/README.md#run-the-reference-workflow) from the project root.
-
-## Required Deliverables
-
-Your repository must include:
-
-- reproducible policy ingestion, chunking, embedding, indexing, and retrieval,
-- a real local LoRA training command and saved adapter configuration,
-- baseline RAG and hybrid RAG + LoRA answer paths using the same retriever,
-- citation validation and abstention when evidence is unsupported,
-- evaluation code that reports retrieval quality separately from answer
-  relevance, faithfulness, style compliance, and decision accuracy,
-- `reports/evaluation_report.md` with a per-case comparison, failure analysis,
-  threshold decision, and prioritized next experiments,
-- tests covering data contracts, retrieval metadata, unsupported questions,
-  citations, and report generation,
-- a concise README explaining architecture, commands, and conclusions.
-
-## References & Further Reading
-
-- [Hugging Face Causal Language Modeling](https://huggingface.co/docs/transformers/tasks/language_modeling)
-- [Sentence Transformers Semantic Search](https://www.sbert.net/examples/sentence_transformer/applications/semantic-search/README.html)
-- [Hugging Face PEFT LoRA guide](https://huggingface.co/docs/peft/developer_guides/lora)
-- [Qdrant Local Quickstart](https://qdrant.tech/documentation/quickstart/)
-- [Ragas Metrics](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/)
+Python 3.13 (see `.python-version`) and uv 0.13.5 or newer. Never commit `.env`; `artifacts/` and `storage/` are git-ignored.
+The assignment checklist is in [project-description.md](project-description.md).
