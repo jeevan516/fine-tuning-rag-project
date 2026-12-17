@@ -96,3 +96,45 @@ def train() -> None:
     # Reload check: the adapter must load for inference under the provenance rules.
     generator = LocalModelGenerator(settings, use_adapter=True)
     click.echo(f"reload ok: {generator.label}")
+
+
+@main.command()
+@click.argument("question")
+@click.option(
+    "--system",
+    "system",
+    type=click.Choice(["base-only", "rag-base", "rag-lora", "both"]),
+    default="both",
+    show_default=True,
+    help="'both' runs rag-base and rag-lora on the same retrieved evidence.",
+)
+def ask(question: str, system: str) -> None:
+    """Answer one question; prints evidence, gate decision, status and citations."""
+    from .generation import LocalModelGenerator
+    from .pipeline import answer_with_evidence
+
+    settings = Settings.from_env()
+    retriever = _gate_retriever(settings)
+    hits, decision = retriever.retrieve(question)
+    click.echo(f"Q: {question}")
+    click.echo(
+        f"gate: {'PASS' if decision.answerable else 'ABSTAIN'} - {decision.reason} "
+        f"(cosine {decision.top_score:.3f}, lexical {decision.lexical_support:.3f})"
+    )
+    for h in hits:
+        click.echo(f"  evidence {h.score:.3f} [{h.document_id}#{h.position}] {h.text[:80]}")
+    names = ["rag-base", "rag-lora"] if system == "both" else [system]
+    for name in names:
+        generator = LocalModelGenerator(settings, use_adapter=name == "rag-lora")
+        answer = answer_with_evidence(
+            name,
+            question,
+            [] if name == "base-only" else hits,
+            None if name == "base-only" else decision,
+            generator,
+        )
+        click.echo(f"\n[{name}] status={answer.status} ({answer.reason})")
+        click.echo(f"  answer: {answer.answer}")
+        if answer.raw_answer and answer.raw_answer != answer.answer:
+            click.echo(f"  raw: {answer.raw_answer}")
+        click.echo(f"  citations: {answer.citations}  generation: {answer.generation_seconds:.1f}s")
