@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Desk: baseline RAG and LoRA hybrid, side by side</title>
+<meta name="description" content="One support question, the same retrieved evidence, two answers: baseline RAG and a RAG + LoRA hybrid, judged by a citation check.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script src="js/theme-init.js"></script>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#/ask" aria-label="Twin Desk home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#3a2a4d"/><circle cx="12" cy="16" r="6.5" fill="#6a96ea"/><rect x="14" y="9.5" width="13" height="13" rx="2.5" fill="#ec5a97" fill-opacity=".92"/></svg>
+      <span>Twin Desk<small>RAG vs RAG + LoRA</small></span>
+    </a>
+    <nav class="tabs" aria-label="Views">
+      <a href="#/ask" data-tab="ask">Ask</a>
+      <a href="#/benchmark" data-tab="benchmark">Benchmark</a>
+      <a href="#/about" data-tab="about">How it works</a>
+    </nav>
+    <span class="chip-live idle" id="mode-chip" role="status"><i></i><span id="mode-text">Connecting</span></span>
+    <button class="icon-btn" id="theme-btn" type="button" aria-pressed="false" aria-label="Dark theme">Dark</button>
+  </div>
+</header>
+<div id="demo-banner" class="demo-banner" role="note" hidden></div>
+<main id="main" tabindex="-1">
+
+  <section class="view" id="view-ask" aria-labelledby="ask-h" hidden>
+    <div class="panel">
+      <header><h2 id="ask-h">One question, two answers</h2><span class="muted small" id="ask-sub">Both systems get the same retrieved evidence and the same prompt. Only the adapter differs.</span></header>
+      <form class="ask-form" id="ask-form" autocomplete="off">
+        <div class="ask-row">
+          <label for="q">Support question</label>
+          <input type="text" id="q" name="q" maxlength="2000" placeholder="e.g. What is the usual standard shipping time?" aria-describedby="q-count q-hint" required>
+          <button class="btn" id="go" type="submit">Ask both</button>
+        </div>
+        <div class="ask-row"><span class="counter" id="q-count" aria-live="polite"></span></div>
+        <div class="chips" id="chips" role="group" aria-label="Example questions"></div>
+        <p class="small muted" id="q-hint"></p>
+      </form>
+    </div>
+    <div id="ask-msg" role="status" aria-live="polite"></div>
+    <div id="ask-out" aria-live="polite" aria-busy="false"></div>
+  </section>
+
+  <section class="view" id="view-benchmark" aria-labelledby="bench-h" hidden>
+    <h2 class="sr-only" id="bench-h">Benchmark</h2>
+    <div id="bench-body"><div class="panel"><div class="skel h"></div><div class="skel t"></div><div class="skel t"></div></div></div>
+  </section>
+
+  <section class="view" id="view-about" aria-labelledby="about-h" hidden>
+    <div class="panel">
+      <header><h2 id="about-h">How Twin Desk works</h2></header>
+      <p class="lead">A hybrid assistant is two ideas stacked: retrieval supplies current, citable policy text; a small LoRA adapter shapes how a tiny model uses that text. Twin Desk lets you watch both, side by side, on the same evidence.</p>
+    </div>
+    <div class="panel">
+      <header><h3>The pipeline</h3><span class="muted small">Dashed = used only for training and calibration</span></header>
+      <svg class="pipe" viewBox="0 0 1210 360" role="img" aria-labelledby="pipe-t pipe-d">
+        <title id="pipe-t">Pipeline diagram</title>
+        <desc id="pipe-d">Policy documents are chunked, embedded and stored in Qdrant. A question retrieves the top three chunks. The answerability gate checks cosine and lexical support; if either is below its frozen threshold the answer is abstained without calling a model. Otherwise the same evidence and prompt go to rag-base and to rag-lora. A citation check marks each answer as answered or rejected.</desc>
+        <defs><marker id="head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker></defs>
+        <rect class="box" x="10" y="30" width="150" height="64" rx="8"/><text x="85" y="58" text-anchor="middle">Policy documents</text><text class="sub" x="85" y="77" text-anchor="middle">6 Markdown files</text>
+        <rect class="box" x="200" y="30" width="150" height="64" rx="8"/><text x="275" y="58" text-anchor="middle">Paragraph chunks</text><text class="sub" x="275" y="77" text-anchor="middle">id, title, position</text>
+        <rect class="box" x="390" y="30" width="170" height="64" rx="8"/><text x="475" y="58" text-anchor="middle">MiniLM + Qdrant</text><text class="sub" x="475" y="77" text-anchor="middle">cosine, pinned revision</text>
+        <path class="arrow" d="M160 62 H198"/><path class="arrow" d="M350 62 H388"/>
+        <rect class="box" x="390" y="170" width="170" height="64" rx="8"/><text x="475" y="198" text-anchor="middle">Question</text><text class="sub" x="475" y="217" text-anchor="middle">cleaned, max 300 chars</text>
+        <path class="arrow" d="M475 170 V96"/><text class="sub" x="485" y="138">search</text>
+        <path class="arrow" d="M560 62 H680 V98"/><text class="sub" x="570" y="54">top 3 chunks</text>
+        <path class="arrow" d="M560 202 H580 V150 H598"/>
+        <polygon class="gate" points="680,100 760,150 680,200 600,150"/><text x="680" y="146" text-anchor="middle">Gate</text><text class="sub" x="680" y="163" text-anchor="middle">cosine AND lexical</text>
+        <rect class="box" x="10" y="270" width="150" height="64" rx="8" stroke-dasharray="5 4"/><text x="85" y="298" text-anchor="middle">Calibration set</text><text class="sub" x="85" y="317" text-anchor="middle">26 questions, never eval</text>
+        <path class="arrow dash" d="M160 302 H640 V176"/><text class="sub" x="200" y="294">choose and freeze both thresholds</text>
+        <rect class="box" x="10" y="150" width="150" height="64" rx="8" stroke-dasharray="5 4"/><text x="85" y="178" text-anchor="middle">Training set</text><text class="sub" x="85" y="197" text-anchor="middle">15 examples, leak-free</text>
+        <path class="arrow dash" d="M85 214 V240 H905 V196"/><text class="sub" x="200" y="232">trains the LoRA adapter</text>
+        <rect class="box" x="820" y="250" width="150" height="64" rx="8"/><text x="895" y="278" text-anchor="middle">Abstained</text><text class="sub" x="895" y="297" text-anchor="middle">no model call</text>
+        <path class="arrow" d="M680 200 V282 H818"/><text class="sub" x="690" y="270">insufficient</text>
+        <path class="arrow" d="M760 150 H790 V72 H818"/><path class="arrow" d="M790 150 V162 H818"/><text class="sub" x="772" y="190">sufficient</text>
+        <rect class="box base" x="820" y="40" width="170" height="64" rx="8"/><text x="905" y="68" text-anchor="middle">rag-base</text><text class="sub" x="905" y="87" text-anchor="middle">SmolLM2-135M</text>
+        <rect class="box lora" x="820" y="130" width="170" height="64" rx="8"/><text x="905" y="158" text-anchor="middle">rag-lora</text><text class="sub" x="905" y="177" text-anchor="middle">SmolLM2-135M + LoRA</text>
+        <polygon class="gate" points="1090,100 1150,150 1090,200 1030,150"/><text x="1090" y="147" text-anchor="middle">Cites</text><text class="sub" x="1090" y="162" text-anchor="middle">retrieved?</text>
+        <path class="arrow" d="M990 72 H1010 V150 H1028"/><path class="arrow" d="M990 162 H1010 V150"/>
+        <rect class="ok" x="1020" y="226" width="140" height="48" rx="8"/><text x="1090" y="255" text-anchor="middle">answered</text>
+        <rect class="no" x="1020" y="300" width="140" height="48" rx="8"/><text x="1090" y="320" text-anchor="middle">rejected</text><text class="sub" x="1090" y="337" text-anchor="middle">text withheld</text>
+        <path class="arrow" d="M1090 200 V224"/><text class="sub" x="1098" y="216">yes</text>
+        <path class="arrow" d="M1150 150 H1190 V324 H1162"/><text class="sub" x="1158" y="140">no</text>
+      </svg>
+    </div>
+    <div class="panel">
+      <header><h3>What the cards mean</h3></header>
+      <ol class="steps-list">
+        <li><b>Shared evidence.</b> One retrieval per question. Each chunk shows its document id, title, cosine score and lexical support. Both systems see exactly these chunks.</li>
+        <li><b>Gate.</b> The question passes only if the best cosine is at least the frozen dense threshold <em>and</em> the best lexical support is at least the frozen lexical threshold. If not, both cards say <em>abstained</em> and no model runs.</li>
+        <li><b>Answered.</b> The model wrote text and every <code>[id]</code> citation is a retrieved source.</li>
+        <li><b>Rejected.</b> The model wrote text with no citation, or cited something that was not retrieved. The served answer is the safe fallback; the model's own text is shown struck through as <em>withheld</em>, so you can judge the check yourself.</li>
+        <li><b>Same weights.</b> rag-base is the adapter switched off on the same loaded model, so the only difference between the cards is the 1.8 MB LoRA adapter.</li>
+      </ol>
+    </div>
+    <div class="panel">
+      <header><h3>Honest limits</h3></header>
+      <div class="limits" id="limits"></div>
+    </div>
+  </section>
+</main>
+<footer id="foot">Twin Desk is a learning project on a fictional company (Northstar). Not for real customer decisions.</footer>
+<script src="js/demo-hook.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

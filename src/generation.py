@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Sequence
+from contextlib import nullcontext
 from typing import Protocol
 
 from .config import Settings
@@ -49,12 +50,23 @@ class LocalModelGenerator:
         suffix = "LoRA adapter" if self.use_adapter else "unchanged base model"
         return f"{self.settings.base_model} with {suffix}"
 
-    def generate(self, question: str, hits: Sequence[SearchHit]) -> str:
+    def view(self, adapter_enabled: bool) -> Generator:
+        """A generator over the same loaded weights with the adapter switched on or off.
+
+        With ``disable_adapter()`` PEFT skips the LoRA branch entirely, so the output equals the
+        unchanged base model. One 135M model in memory instead of two (the web app relies on it).
+        """
+        return _AdapterView(self, adapter_enabled)
+
+    def generate(
+        self, question: str, hits: Sequence[SearchHit], adapter_enabled: bool = True
+    ) -> str:
         prompt = inference_prompt(self.tokenizer, question, evidence_text(hits))
         enc = self.tokenizer(prompt, return_tensors="pt", add_special_tokens=False)
         if enc["input_ids"].shape[1] > self.settings.max_sequence_length:
             raise ValueError("prompt exceeds MAX_SEQUENCE_LENGTH; the question is never truncated")
-        with self._torch.no_grad():
+        off = self.use_adapter and not adapter_enabled
+        with self._torch.no_grad(), self.model.disable_adapter() if off else nullcontext():
             out = self.model.generate(
                 input_ids=enc["input_ids"].to(self.device),
                 attention_mask=enc["attention_mask"].to(self.device),
@@ -65,3 +77,17 @@ class LocalModelGenerator:
             )
         text = self.tokenizer.decode(out[0, enc["input_ids"].shape[1] :], skip_special_tokens=True)
         return text.strip() or FALLBACK_ANSWER
+
+
+class _AdapterView:
+    def __init__(self, parent: LocalModelGenerator, adapter_enabled: bool) -> None:
+        self._parent = parent
+        self._enabled = adapter_enabled
+
+    @property
+    def label(self) -> str:
+        suffix = "LoRA adapter" if self._enabled else "unchanged base model"
+        return f"{self._parent.settings.base_model} with {suffix}"
+
+    def generate(self, question: str, hits: Sequence[SearchHit]) -> str:
+        return self._parent.generate(question, hits, adapter_enabled=self._enabled)

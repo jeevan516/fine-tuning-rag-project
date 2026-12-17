@@ -4,6 +4,7 @@ version = "0.1.0"
 requires-python = ">=3.13.17"
 dependencies = [
     "click>=8.5.0",
+    "fastapi>=0.168.1",
     "httpx>=0.28.1",
     "numpy>=2.5.4",
     "peft>=0.21.2",
@@ -14,6 +15,7 @@ dependencies = [
     "sentence-transformers>=6.2.0",
     "torch>=2.14.1",
     "transformers>=5.20.2",
+    "uvicorn[standard]>=0.58.0",
 ]
 
 [dependency-groups]
