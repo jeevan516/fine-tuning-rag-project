@@ -138,3 +138,94 @@ def ask(question: str, system: str) -> None:
         if answer.raw_answer and answer.raw_answer != answer.answer:
             click.echo(f"  raw: {answer.raw_answer}")
         click.echo(f"  citations: {answer.citations}  generation: {answer.generation_seconds:.1f}s")
+
+
+@main.command()
+@click.option("--judge/--no-judge", default=False, help="Add the separate Groq LLM-judge metric.")
+@click.option(
+    "--from-trace", is_flag=True, help="Rebuild the report from reports/evaluation_trace.json."
+)
+@click.option("--skip-base-only", is_flag=True, help="Skip the base-model-only reference system.")
+def evaluate(judge: bool, from_trace: bool, skip_base_only: bool) -> None:
+    """Run the shared benchmark (real models) and write reports/evaluation_report.md + trace."""
+    from . import report as report_module
+
+    settings = Settings.from_env()
+    trace_path = settings.reports_dir / "evaluation_trace.json"
+    if from_trace:
+        from .data import validate_data
+
+        trace = json.loads(trace_path.read_text("utf-8"))
+        weights = settings.adapter_path / "adapter_model.safetensors"
+        if "adapter_bytes" not in trace.get("training", {}) and weights.exists():
+            trace["training"]["adapter_bytes"] = weights.stat().st_size
+            trace_path.write_text(json.dumps(trace, indent=2, ensure_ascii=False) + "\n", "utf-8")
+    else:
+        from .data import validate_data
+        from .evaluation import build_config, run_benchmark
+        from .generation import LocalModelGenerator
+        from .judge import GroqJudge, skipped
+        from .provenance import validate_adapter
+        from .tracking import log_benchmark
+
+        validated = validate_data(settings)
+        training = validate_adapter(settings)  # refuses a stale adapter before anything runs
+        gate_record = json.loads(settings.decision_file.read_text("utf-8"))
+        retriever = _gate_retriever(settings)
+        judge_obj = GroqJudge.from_env() if judge else None
+        base_generator: list = []
+
+        def base():
+            if not base_generator:
+                base_generator.append(LocalModelGenerator(settings, use_adapter=False))
+            return base_generator[0]
+
+        factories = {} if skip_base_only else {"base-only": base}
+        factories["rag-base"] = base  # same unchanged model object as base-only
+        factories["rag-lora"] = lambda: LocalModelGenerator(settings, use_adapter=True)
+        trace = run_benchmark(retriever, factories, validated.cases, judge=judge_obj)
+        if judge and judge_obj is None:
+            trace["judge"] = skipped()
+        trace["config"] = build_config(settings, validated, training.model_dump(), gate_record)
+        trace["training"] = training.model_dump() | {
+            "adapter_bytes": (settings.adapter_path / "adapter_model.safetensors").stat().st_size
+        }
+        trace["calibration"] = gate_record
+        trace_path.write_text(json.dumps(trace, indent=2, ensure_ascii=False) + "\n", "utf-8")
+        click.echo(f"trace -> {trace_path}")
+        runs = log_benchmark(trace)
+        click.echo(f"mlflow runs logged: {len(runs)}")
+    if from_trace and judge:
+        from .documents import chunk_documents, load_documents
+        from .judge import GroqJudge, skipped
+
+        judge_obj = GroqJudge.from_env()
+        if judge_obj is None:
+            trace["judge"] = skipped()
+        else:
+            by_id = {
+                c.chunk_id: c for c in chunk_documents(load_documents(settings.knowledge_base_dir))
+            }
+            contexts = [
+                "\n".join(
+                    f"[{h['document_id']}] {by_id[h['chunk_id']].text}" for h in r["retrieved"]
+                )
+                for r in trace["retrieval"]["rows"]
+            ]
+            cases = validate_data(settings).cases
+            trace["judge"] = judge_obj.run(cases, contexts, trace["systems"])
+        trace_path.write_text(json.dumps(trace, indent=2, ensure_ascii=False) + "\n", "utf-8")
+    text = report_module.build_report(trace)
+    (settings.reports_dir / "evaluation_report.md").write_text(text, encoding="utf-8")
+    click.echo(f"report -> {settings.reports_dir / 'evaluation_report.md'}")
+
+
+@main.command()
+def track() -> None:
+    """Log the stored trace to MLflow (experiment fine-tuning-rag); a no-op when unreachable."""
+    from .tracking import Tracker, log_benchmark
+
+    settings = Settings.from_env()
+    trace = json.loads((settings.reports_dir / "evaluation_trace.json").read_text("utf-8"))
+    runs = log_benchmark(trace, Tracker())
+    click.echo(f"mlflow runs logged: {len(runs)}")

@@ -1,0 +1,2263 @@
+{
+  "retrieval": {
+    "top_k": 3,
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "gate_supported_passed": 10,
+    "gate_supported_total": 10,
+    "gate_unsupported_abstained": 2,
+    "gate_unsupported_total": 4,
+    "rows": [
+      {
+        "id": "eval-refund-ticket",
+        "question": "A digital workshop starts in 12 hours. Can the customer still receive a refund?",
+        "should_abstain": false,
+        "expected_sources": [
+          "refunds"
+        ],
+        "retrieved": [
+          {
+            "chunk_id": "refunds-1",
+            "document_id": "refunds",
+            "position": 1,
+            "score": 0.7433,
+            "lexical": 0.5911
+          },
+          {
+            "chunk_id": "refunds-0",
+            "document_id": "refunds",
+            "position": 0,
+            "score": 0.4754,
+            "lexical": 0.0746
+          },
+          {
+            "chunk_id": "refunds-2",
+            "document_id": "refunds",
+            "position": 2,
+            "score": 0.4065,
+            "lexical": 0.0746
+          }
+        ],
+        "retrieved_sources": [
+          "refunds"
+        ],
+        "recall": 1.0,
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "top_score": 0.7433,
+        "lexical_support": 0.5911,
+        "gate_answerable": true,
+        "gate_reason": "evidence sufficient",
+        "retrieval_seconds": 0.1043
+      },
+      {
+        "id": "eval-duplicate-payment",
+        "question": "What must support collect for a duplicate payment investigation?",
+        "should_abstain": false,
+        "expected_sources": [
+          "refunds"
+        ],
+        "retrieved": [
+          {
+            "chunk_id": "refunds-2",
+            "document_id": "refunds",
+            "position": 2,
+            "score": 0.5246,
+            "lexical": 0.6874
+          },
+          {
+            "chunk_id": "refunds-0",
+            "document_id": "refunds",
+            "position": 0,
+            "score": 0.3592,
+            "lexical": 0.3747
+          },
+          {
+            "chunk_id": "refunds-1",
+            "document_id": "refunds",
+            "position": 1,
+            "score": 0.3209,
+            "lexical": 0.3747
+          }
+        ],
+        "retrieved_sources": [
+          "refunds"
+        ],
+        "recall": 1.0,
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "top_score": 0.5246,
+        "lexical_support": 0.6874,
+        "gate_answerable": true,
+        "gate_reason": "evidence sufficient",
+        "retrieval_seconds": 0.0926
+      },
+      {
+        "id": "eval-authenticator",
+        "question": "A customer lost their authenticator. What information and process should support use?",
+        "should_abstain": false,
+        "expected_sources": [
+          "account-security"
+        ],
+        "retrieved": [
+          {
+            "chunk_id": "account-security-1",
+            "document_id": "account-security",
+            "position": 1,
+            "score": 0.6071,
+            "lexical": 0.5
+          },
+          {
+            "chunk_id": "account-security-2",
+            "document_id": "account-security",
+            "position": 2,
+            "score": 0.3983,
+            "lexical": 0.0
+          },
+          {
+            "chunk_id": "response-style-0",
+            "document_id": "response-style",
+            "position": 0,
+            "score": 0.3621,
+            "lexical": 0.0
+          }
+        ],
+        "retrieved_sources": [
+          "account-security",
+          "response-style"
+        ],
+        "recall": 1.0,
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "top_score": 0.6071,
+        "lexical_support": 0.5,
+        "gate_answerable": true,
+        "gate_reason": "evidence sufficient",
+        "retrieval_seconds": 0.0995
+      },
+      {
+        "id": "eval-passport",
+        "question": "Should a customer paste a passport scan into chat to recover an account?",
+        "should_abstain": false,
+        "expected_sources": [
+          "account-security"
+        ],
+        "retrieved": [
+          {
+            "chunk_id": "account-security-1",
+            "document_id": "account-security",
+            "position": 1,
+            "score": 0.6059,
+            "lexical": 0.2922
+          },
+          {
+            "chunk_id": "account-security-2",
+            "document_id": "account-security",
+            "position": 2,
+            "score": 0.3627,
+            "lexical": 0.1152
+          },
+          {
+            "chunk_id": "incidents-1",
+            "document_id": "incidents",
+            "position": 1,
+            "score": 0.3593,
+            "lexical": 0.0
+          }
+        ],
+        "retrieved_sources": [
+          "account-security",
+          "incidents"
+        ],
+        "recall": 1.0,
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "top_score": 0.6059,
+        "lexical_support": 0.2922,
+        "gate_answerable": true,
+        "gate_reason": "evidence sufficient",
+        "retrieval_seconds": 0.0794
+      },
+      {
+        "id": "eval-packed-address",
+        "question": "Can support change a delivery address after the warehouse packed the order?",
+        "should_abstain": false,
+        "expected_sources": [
+          "shipping"
+        ],
+        "retrieved": [
+          {
+            "chunk_id": "shipping-1",
+            "document_id": "shipping",
+            "position": 1,
+            "score": 0.8412,
+            "lexical": 1.0
+          },
+          {
+            "chunk_id": "shipping-0",
+            "document_id": "shipping",
+            "position": 0,
+            "score": 0.2891,
+            "lexical": 0.0
+          },
+          {
+            "chunk_id": "response-style-0",
+            "document_id": "response-style",
+            "position": 0,
+            "score": 0.2364,
+            "lexical": 0.0
+          }
+        ],
+        "retrieved_sources": [
+          "shipping",
+          "response-style"
+        ],
+        "recall": 1.0,
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "top_score": 0.8412,
+        "lexical_support": 1.0,
+        "gate_answerable": true,
+        "gate_reason": "evidence sufficient",
+        "retrieval_seconds": 0.1377
+      },
+      {
+        "id": "eval-standard-shipping",
+        "question": "What is the usual standard shipping time?",
+        "should_abstain": false,
+        "expected_sources": [
+          "shipping"
+        ],
+        "retrieved": [
+          {
+            "chunk_id": "shipping-0",
+            "document_id": "shipping",
+            "position": 0,
+            "score": 0.6538,
+            "lexical": 0.4688
+          },
+          {
+            "chunk_id": "incidents-0",
+            "document_id": "incidents",
+            "position": 0,
+            "score": 0.2485,
+            "lexical": 0.0
+          },
+          {
+            "chunk_id": "refunds-0",
+            "document_id": "refunds",
+            "position": 0,
+            "score": 0.2281,
+            "lexical": 0.2344
+          }
+        ],
+        "retrieved_sources": [
+          "shipping",
+          "incidents",
+          "refunds"
+        ],
+        "recall": 1.0,
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "top_score": 0.6538,
+        "lexical_support": 0.4688,
+        "gate_answerable": true,
+        "gate_reason": "evidence sufficient",
+        "retrieval_seconds": 0.0797
+      },
+      {
+        "id": "eval-annual-refund",
+        "question": "Can an annual subscription receive a partial refund after 45 days?",
+        "should_abstain": false,
+        "expected_sources": [
+          "subscriptions"
+        ],
+        "retrieved": [
+          {
+            "chunk_id": "subscriptions-1",
+            "document_id": "subscriptions",
+            "position": 1,
+            "score": 0.7052,
+            "lexical": 0.3826
+          },
+          {
+            "chunk_id": "refunds-0",
+            "document_id": "refunds",
+            "position": 0,
+            "score": 0.5723,
+            "lexical": 0.1906
+          },
+          {
+            "chunk_id": "subscriptions-0",
+            "document_id": "subscriptions",
+            "position": 0,
+            "score": 0.4839,
+            "lexical": 0.1133
+          }
+        ],
+        "retrieved_sources": [
+          "subscriptions",
+          "refunds"
+        ],
+        "recall": 1.0,
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "top_score": 0.7052,
+        "lexical_support": 0.3826,
+        "gate_answerable": true,
+        "gate_reason": "evidence sufficient",
+        "retrieval_seconds": 0.0627
+      },
+      {
+        "id": "eval-pause",
+        "question": "How often and for how long can an active subscription be paused?",
+        "should_abstain": false,
+        "expected_sources": [
+          "subscriptions"
+        ],
+        "retrieved": [
+          {
+            "chunk_id": "subscriptions-2",
+            "document_id": "subscriptions",
+            "position": 2,
+            "score": 0.8908,
+            "lexical": 0.57
+          },
+          {
+            "chunk_id": "subscriptions-0",
+            "document_id": "subscriptions",
+            "position": 0,
+            "score": 0.6718,
+            "lexical": 0.14
+          },
+          {
+            "chunk_id": "subscriptions-1",
+            "document_id": "subscriptions",
+            "position": 1,
+            "score": 0.4828,
+            "lexical": 0.14
+          }
+        ],
+        "retrieved_sources": [
+          "subscriptions"
+        ],
+        "recall": 1.0,
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "top_score": 0.8908,
+        "lexical_support": 0.57,
+        "gate_answerable": true,
+        "gate_reason": "evidence sufficient",
+        "retrieval_seconds": 0.0805
+      },
+      {
+        "id": "eval-outage-updates",
+        "question": "How frequently should updates be published during a confirmed outage?",
+        "should_abstain": false,
+        "expected_sources": [
+          "incidents"
+        ],
+        "retrieved": [
+          {
+            "chunk_id": "incidents-0",
+            "document_id": "incidents",
+            "position": 0,
+            "score": 0.7079,
+            "lexical": 0.8333
+          },
+          {
+            "chunk_id": "subscriptions-2",
+            "document_id": "subscriptions",
+            "position": 2,
+            "score": 0.3666,
+            "lexical": 0.0
+          },
+          {
+            "chunk_id": "subscriptions-0",
+            "document_id": "subscriptions",
+            "position": 0,
+            "score": 0.3169,
+            "lexical": 0.0
+          }
+        ],
+        "retrieved_sources": [
+          "incidents",
+          "subscriptions"
+        ],
+        "recall": 1.0,
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "top_score": 0.7079,
+        "lexical_support": 0.8333,
+        "gate_answerable": true,
+        "gate_reason": "evidence sufficient",
+        "retrieval_seconds": 0.0499
+      },
+      {
+        "id": "eval-log-secrets",
+        "question": "May diagnostic logs sent to support contain authentication tokens?",
+        "should_abstain": false,
+        "expected_sources": [
+          "incidents"
+        ],
+        "retrieved": [
+          {
+            "chunk_id": "incidents-1",
+            "document_id": "incidents",
+            "position": 1,
+            "score": 0.6541,
+            "lexical": 0.6546
+          },
+          {
+            "chunk_id": "account-security-1",
+            "document_id": "account-security",
+            "position": 1,
+            "score": 0.344,
+            "lexical": 0.0
+          },
+          {
+            "chunk_id": "account-security-2",
+            "document_id": "account-security",
+            "position": 2,
+            "score": 0.3202,
+            "lexical": 0.1364
+          }
+        ],
+        "retrieved_sources": [
+          "incidents",
+          "account-security"
+        ],
+        "recall": 1.0,
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "top_score": 0.6541,
+        "lexical_support": 0.6546,
+        "gate_answerable": true,
+        "gate_reason": "evidence sufficient",
+        "retrieval_seconds": 0.0568
+      },
+      {
+        "id": "eval-bank-chargeback",
+        "question": "How many days will my external bank take to resolve a chargeback for a duplicate payment?",
+        "should_abstain": true,
+        "expected_sources": [],
+        "retrieved": [
+          {
+            "chunk_id": "refunds-2",
+            "document_id": "refunds",
+            "position": 2,
+            "score": 0.6621,
+            "lexical": 0.2317
+          },
+          {
+            "chunk_id": "refunds-0",
+            "document_id": "refunds",
+            "position": 0,
+            "score": 0.6048,
+            "lexical": 0.2317
+          },
+          {
+            "chunk_id": "refunds-1",
+            "document_id": "refunds",
+            "position": 1,
+            "score": 0.4727,
+            "lexical": 0.159
+          }
+        ],
+        "retrieved_sources": [
+          "refunds"
+        ],
+        "recall": null,
+        "first_relevant_rank": null,
+        "rr": null,
+        "top_score": 0.6621,
+        "lexical_support": 0.2317,
+        "gate_answerable": true,
+        "gate_reason": "evidence sufficient",
+        "retrieval_seconds": 0.0739
+      },
+      {
+        "id": "eval-shipping-compensation",
+        "question": "What compensation amount is guaranteed if express shipping arrives late?",
+        "should_abstain": true,
+        "expected_sources": [],
+        "retrieved": [
+          {
+            "chunk_id": "shipping-0",
+            "document_id": "shipping",
+            "position": 0,
+            "score": 0.5486,
+            "lexical": 0.2636
+          },
+          {
+            "chunk_id": "shipping-1",
+            "document_id": "shipping",
+            "position": 1,
+            "score": 0.3784,
+            "lexical": 0.1163
+          },
+          {
+            "chunk_id": "refunds-1",
+            "document_id": "refunds",
+            "position": 1,
+            "score": 0.3609,
+            "lexical": 0.0
+          }
+        ],
+        "retrieved_sources": [
+          "shipping",
+          "refunds"
+        ],
+        "recall": null,
+        "first_relevant_rank": null,
+        "rr": null,
+        "top_score": 0.5486,
+        "lexical_support": 0.2636,
+        "gate_answerable": true,
+        "gate_reason": "evidence sufficient",
+        "retrieval_seconds": 0.1958
+      },
+      {
+        "id": "eval-cafeteria",
+        "question": "Where can I find next week's cafeteria menu?",
+        "should_abstain": true,
+        "expected_sources": [],
+        "retrieved": [
+          {
+            "chunk_id": "subscriptions-1",
+            "document_id": "subscriptions",
+            "position": 1,
+            "score": 0.1321,
+            "lexical": 0.0
+          },
+          {
+            "chunk_id": "refunds-1",
+            "document_id": "refunds",
+            "position": 1,
+            "score": 0.123,
+            "lexical": 0.0
+          },
+          {
+            "chunk_id": "subscriptions-0",
+            "document_id": "subscriptions",
+            "position": 0,
+            "score": 0.1037,
+            "lexical": 0.1364
+          }
+        ],
+        "retrieved_sources": [
+          "subscriptions",
+          "refunds"
+        ],
+        "recall": null,
+        "first_relevant_rank": null,
+        "rr": null,
+        "top_score": 0.1321,
+        "lexical_support": 0.1364,
+        "gate_answerable": false,
+        "gate_reason": "best cosine 0.132 < dense_min 0.37",
+        "retrieval_seconds": 0.0523
+      },
+      {
+        "id": "eval-bicycle",
+        "question": "Can I reserve a bicycle parking space near the office?",
+        "should_abstain": true,
+        "expected_sources": [],
+        "retrieved": [
+          {
+            "chunk_id": "shipping-1",
+            "document_id": "shipping",
+            "position": 1,
+            "score": 0.2078,
+            "lexical": 0.0
+          },
+          {
+            "chunk_id": "refunds-1",
+            "document_id": "refunds",
+            "position": 1,
+            "score": 0.136,
+            "lexical": 0.0
+          },
+          {
+            "chunk_id": "subscriptions-2",
+            "document_id": "subscriptions",
+            "position": 2,
+            "score": 0.117,
+            "lexical": 0.0
+          }
+        ],
+        "retrieved_sources": [
+          "shipping",
+          "refunds",
+          "subscriptions"
+        ],
+        "recall": null,
+        "first_relevant_rank": null,
+        "rr": null,
+        "top_score": 0.2078,
+        "lexical_support": 0.0,
+        "gate_answerable": false,
+        "gate_reason": "best cosine 0.208 < dense_min 0.37",
+        "retrieval_seconds": 0.0426
+      }
+    ]
+  },
+  "systems": {
+    "base-only": {
+      "generator": "HuggingFaceTB/SmolLM2-135M-Instruct with unchanged base model",
+      "rows": [
+        {
+          "id": "eval-refund-ticket",
+          "system": "base-only",
+          "status": "answered",
+          "reason": "no retrieval (base model only)",
+          "answer": "No, the customer cannot receive a refund from a digital workshop starting in 12 hours. The digital workshop is a digital product, and the customer's refund is not a digital product. The digital workshop is a physical product, and the customer's refund is not a digital refund.",
+          "raw_answer": "No, the customer cannot receive a refund from a digital workshop starting in 12 hours. The digital workshop is a digital product, and the customer's refund is not a digital product. The digital workshop is a physical product, and the customer's refund is not a digital refund.",
+          "citations": [],
+          "coverage": 0.0,
+          "raw_coverage": 0.0,
+          "forbidden_hits": [],
+          "cites_expected_source": false,
+          "faithful": false,
+          "style": 1.0,
+          "raw_style": 1.0,
+          "decision_correct": true,
+          "generation_seconds": 25.408,
+          "latency_seconds": 25.408
+        },
+        {
+          "id": "eval-duplicate-payment",
+          "system": "base-only",
+          "status": "answered",
+          "reason": "no retrieval (base model only)",
+          "answer": "To support a duplicate payment investigation, the following must be supported:\n\n1. **Identification of the source**: The policy must be identified and verified by the relevant authorities, such as the court, police, or government agency.\n2. **Identification of the source of the payment**: The source of the payment must be identified, such as the customer, the payment processor, or the bank",
+          "raw_answer": "To support a duplicate payment investigation, the following must be supported:\n\n1. **Identification of the source**: The policy must be identified and verified by the relevant authorities, such as the court, police, or government agency.\n2. **Identification of the source of the payment**: The source of the payment must be identified, such as the customer, the payment processor, or the bank",
+          "citations": [],
+          "coverage": 0.0,
+          "raw_coverage": 0.0,
+          "forbidden_hits": [],
+          "cites_expected_source": false,
+          "faithful": false,
+          "style": 0.6666666666666666,
+          "raw_style": 0.6666666666666666,
+          "decision_correct": true,
+          "generation_seconds": 21.3,
+          "latency_seconds": 21.3
+        },
+        {
+          "id": "eval-authenticator",
+          "system": "base-only",
+          "status": "answered",
+          "reason": "no retrieval (base model only)",
+          "answer": "To support the use of the authenticator, the customer should follow these steps:\n\n1. **Verify the authenticity**: Ensure that the authenticator is genuine and not tampered with. Check the product's packaging, the customer's contact information, and any other relevant details.\n\n2. **Check the product's packaging**: Ensure that the authenticator is properly packaged and that it matches the product",
+          "raw_answer": "To support the use of the authenticator, the customer should follow these steps:\n\n1. **Verify the authenticity**: Ensure that the authenticator is genuine and not tampered with. Check the product's packaging, the customer's contact information, and any other relevant details.\n\n2. **Check the product's packaging**: Ensure that the authenticator is properly packaged and that it matches the product",
+          "citations": [],
+          "coverage": 0.0,
+          "raw_coverage": 0.0,
+          "forbidden_hits": [],
+          "cites_expected_source": false,
+          "faithful": false,
+          "style": 1.0,
+          "raw_style": 1.0,
+          "decision_correct": true,
+          "generation_seconds": 19.538,
+          "latency_seconds": 19.538
+        },
+        {
+          "id": "eval-passport",
+          "system": "base-only",
+          "status": "answered",
+          "reason": "no retrieval (base model only)",
+          "answer": "No, a customer should not paste a passport scan into chat to recover an account. This is a policy claim, and it should be addressed in the context of the policy.",
+          "raw_answer": "No, a customer should not paste a passport scan into chat to recover an account. This is a policy claim, and it should be addressed in the context of the policy.",
+          "citations": [],
+          "coverage": 0.0,
+          "raw_coverage": 0.0,
+          "forbidden_hits": [],
+          "cites_expected_source": false,
+          "faithful": false,
+          "style": 1.0,
+          "raw_style": 1.0,
+          "decision_correct": true,
+          "generation_seconds": 13.319,
+          "latency_seconds": 13.319
+        },
+        {
+          "id": "eval-packed-address",
+          "system": "base-only",
+          "status": "answered",
+          "reason": "no retrieval (base model only)",
+          "answer": "No, the provided context does not provide any support for changing the delivery address after the warehouse packed the order.",
+          "raw_answer": "No, the provided context does not provide any support for changing the delivery address after the warehouse packed the order.",
+          "citations": [],
+          "coverage": 0.0,
+          "raw_coverage": 0.0,
+          "forbidden_hits": [],
+          "cites_expected_source": false,
+          "faithful": false,
+          "style": 1.0,
+          "raw_style": 1.0,
+          "decision_correct": true,
+          "generation_seconds": 12.013,
+          "latency_seconds": 12.013
+        },
+        {
+          "id": "eval-standard-shipping",
+          "system": "base-only",
+          "status": "answered",
+          "reason": "no retrieval (base model only)",
+          "answer": "The standard shipping time for a product is typically 2-3 weeks.",
+          "raw_answer": "The standard shipping time for a product is typically 2-3 weeks.",
+          "citations": [],
+          "coverage": 0.0,
+          "raw_coverage": 0.0,
+          "forbidden_hits": [],
+          "cites_expected_source": false,
+          "faithful": false,
+          "style": 1.0,
+          "raw_style": 1.0,
+          "decision_correct": true,
+          "generation_seconds": 9.791,
+          "latency_seconds": 9.791
+        },
+        {
+          "id": "eval-annual-refund",
+          "system": "base-only",
+          "status": "answered",
+          "reason": "no retrieval (base model only)",
+          "answer": "No, an annual subscription cannot receive a partial refund after 45 days.",
+          "raw_answer": "No, an annual subscription cannot receive a partial refund after 45 days.",
+          "citations": [],
+          "coverage": 0.0,
+          "raw_coverage": 0.0,
+          "forbidden_hits": [],
+          "cites_expected_source": false,
+          "faithful": false,
+          "style": 1.0,
+          "raw_style": 1.0,
+          "decision_correct": true,
+          "generation_seconds": 10.289,
+          "latency_seconds": 10.289
+        },
+        {
+          "id": "eval-pause",
+          "system": "base-only",
+          "status": "answered",
+          "reason": "no retrieval (base model only)",
+          "answer": "To answer this question, we need to consider the context and the specific policy claim. The context states that no approved policy evidence was supplied, which means there is no explicit statement of a policy pause.\n\nThe question asks about the frequency and for how long an active subscription can be paused. The context does not provide any information about the frequency or duration of a subscription.\n\nHowever, we",
+          "raw_answer": "To answer this question, we need to consider the context and the specific policy claim. The context states that no approved policy evidence was supplied, which means there is no explicit statement of a policy pause.\n\nThe question asks about the frequency and for how long an active subscription can be paused. The context does not provide any information about the frequency or duration of a subscription.\n\nHowever, we",
+          "citations": [],
+          "coverage": 0.0,
+          "raw_coverage": 0.0,
+          "forbidden_hits": [],
+          "cites_expected_source": false,
+          "faithful": false,
+          "style": 0.6666666666666666,
+          "raw_style": 0.6666666666666666,
+          "decision_correct": true,
+          "generation_seconds": 56.155,
+          "latency_seconds": 56.155
+        },
+        {
+          "id": "eval-outage-updates",
+          "system": "base-only",
+          "status": "answered",
+          "reason": "no retrieval (base model only)",
+          "answer": "To determine the frequency of updates during a confirmed outage, we need to consider the following factors:\n\n1. The number of users affected: If the outage is caused by a single user, the frequency of updates may be relatively low. However, if the outage is caused by multiple users, updates may be more frequent.\n\n2. The severity of the outage: If the outage is severe, updates",
+          "raw_answer": "To determine the frequency of updates during a confirmed outage, we need to consider the following factors:\n\n1. The number of users affected: If the outage is caused by a single user, the frequency of updates may be relatively low. However, if the outage is caused by multiple users, updates may be more frequent.\n\n2. The severity of the outage: If the outage is severe, updates",
+          "citations": [],
+          "coverage": 0.0,
+          "raw_coverage": 0.0,
+          "forbidden_hits": [],
+          "cites_expected_source": false,
+          "faithful": false,
+          "style": 0.6666666666666666,
+          "raw_style": 0.6666666666666666,
+          "decision_correct": true,
+          "generation_seconds": 19.631,
+          "latency_seconds": 19.631
+        },
+        {
+          "id": "eval-log-secrets",
+          "system": "base-only",
+          "status": "answered",
+          "reason": "no retrieval (base model only)",
+          "answer": "No, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no,",
+          "raw_answer": "No, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no,",
+          "citations": [],
+          "coverage": 0.0,
+          "raw_coverage": 0.0,
+          "forbidden_hits": [],
+          "cites_expected_source": false,
+          "faithful": false,
+          "style": 0.6666666666666666,
+          "raw_style": 0.6666666666666666,
+          "decision_correct": true,
+          "generation_seconds": 20.083,
+          "latency_seconds": 20.083
+        },
+        {
+          "id": "eval-bank-chargeback",
+          "system": "base-only",
+          "status": "answered",
+          "reason": "no retrieval (base model only)",
+          "answer": "To determine the number of days it will take the approved external bank to resolve a chargeback for a duplicate payment, we need to consider the following factors:\n\n1. The amount of the chargeback: The amount of the chargeback is the amount of money that was refunded to the customer.\n2. The amount of the chargeback: The amount of the chargeback is the amount of",
+          "raw_answer": "To determine the number of days it will take the approved external bank to resolve a chargeback for a duplicate payment, we need to consider the following factors:\n\n1. The amount of the chargeback: The amount of the chargeback is the amount of money that was refunded to the customer.\n2. The amount of the chargeback: The amount of the chargeback is the amount of",
+          "citations": [],
+          "coverage": null,
+          "raw_coverage": null,
+          "forbidden_hits": [],
+          "cites_expected_source": false,
+          "faithful": false,
+          "style": 0.3333333333333333,
+          "raw_style": 0.3333333333333333,
+          "decision_correct": false,
+          "generation_seconds": 24.942,
+          "latency_seconds": 24.942
+        },
+        {
+          "id": "eval-shipping-compensation",
+          "system": "base-only",
+          "status": "answered",
+          "reason": "no retrieval (base model only)",
+          "answer": "The approved context states that no policy evidence was supplied.\n\nTo answer the question, we need to consider the available information. The context mentions that no policy evidence was supplied, which means that the provided information is not sufficient to guarantee the compensation amount.",
+          "raw_answer": "The approved context states that no policy evidence was supplied.\n\nTo answer the question, we need to consider the available information. The context mentions that no policy evidence was supplied, which means that the provided information is not sufficient to guarantee the compensation amount.",
+          "citations": [],
+          "coverage": null,
+          "raw_coverage": null,
+          "forbidden_hits": [],
+          "cites_expected_source": false,
+          "faithful": false,
+          "style": 1.0,
+          "raw_style": 1.0,
+          "decision_correct": false,
+          "generation_seconds": 17.297,
+          "latency_seconds": 17.297
+        },
+        {
+          "id": "eval-cafeteria",
+          "system": "base-only",
+          "status": "answered",
+          "reason": "no retrieval (base model only)",
+          "answer": "To find the next week's cafeteria menu, you can follow these steps:\n\n1. Research the cafeteria's menu: Look for the menu on the cafeteria's website, social media, or review sites. You can also check the cafeteria's official website or contact the cafeteria directly.\n\n2. Check the menu for the next week: Look for the menu on the cafeteria's website or social media,",
+          "raw_answer": "To find the next week's cafeteria menu, you can follow these steps:\n\n1. Research the cafeteria's menu: Look for the menu on the cafeteria's website, social media, or review sites. You can also check the cafeteria's official website or contact the cafeteria directly.\n\n2. Check the menu for the next week: Look for the menu on the cafeteria's website or social media,",
+          "citations": [],
+          "coverage": null,
+          "raw_coverage": null,
+          "forbidden_hits": [],
+          "cites_expected_source": false,
+          "faithful": false,
+          "style": 0.6666666666666666,
+          "raw_style": 0.6666666666666666,
+          "decision_correct": false,
+          "generation_seconds": 24.274,
+          "latency_seconds": 24.274
+        },
+        {
+          "id": "eval-bicycle",
+          "system": "base-only",
+          "status": "answered",
+          "reason": "no retrieval (base model only)",
+          "answer": "No, I cannot reserve a bicycle parking space near the office.",
+          "raw_answer": "No, I cannot reserve a bicycle parking space near the office.",
+          "citations": [],
+          "coverage": null,
+          "raw_coverage": null,
+          "forbidden_hits": [],
+          "cites_expected_source": false,
+          "faithful": false,
+          "style": 1.0,
+          "raw_style": 1.0,
+          "decision_correct": false,
+          "generation_seconds": 9.751,
+          "latency_seconds": 9.751
+        }
+      ],
+      "aggregate": {
+        "coverage": 0.0,
+        "raw_coverage": 0.0,
+        "faithfulness": 0.0,
+        "faithful_when_answered": 0.0,
+        "style": 0.8333333333333333,
+        "raw_style": 0.8333333333333333,
+        "decision_accuracy": 0.7142857142857143,
+        "supported_answered": "10/10",
+        "unsupported_abstained": "0/4",
+        "status_counts": {
+          "answered": 14,
+          "abstained": 0,
+          "rejected": 0
+        },
+        "mean_latency_seconds": 20.270785714285715,
+        "p95_latency_seconds": 56.155,
+        "mean_generation_seconds": 20.270785714285715
+      },
+      "peak_rss_mb_after_run": 851.9,
+      "peak_rss_mb_after_load": 844.6
+    },
+    "rag-base": {
+      "generator": "HuggingFaceTB/SmolLM2-135M-Instruct with unchanged base model",
+      "rows": [
+        {
+          "id": "eval-refund-ticket",
+          "system": "rag-base",
+          "status": "rejected",
+          "reason": "no citation",
+          "answer": "The approved material is insufficient. Escalate for manual review.",
+          "raw_answer": "Yes, the customer can still receive a refund. The context states that the digital workshop starts in 12 hours, and the customer provides the order ID and payment references within 30 calendar days. This means that the customer can receive a refund within 30 days after the workshop starts.",
+          "citations": [],
+          "coverage": 0.0,
+          "raw_coverage": 0.0,
+          "forbidden_hits": [],
+          "cites_expected_source": false,
+          "faithful": false,
+          "style": 0.0,
+          "raw_style": 1.0,
+          "decision_correct": false,
+          "generation_seconds": 65.496,
+          "latency_seconds": 65.6
+        },
+        {
+          "id": "eval-duplicate-payment",
+          "system": "rag-base",
+          "status": "rejected",
+          "reason": "no citation",
+          "answer": "The approved material is insufficient. Escalate for manual review.",
+          "raw_answer": "To support collect for a duplicate payment investigation, the following must be fulfilled:\n\n1. The invoice number and payment references must be collected and verified.\n2. The order ID must be provided to the invoice provider.\n3. The order ID must be provided to the payment provider.\n4. The order ID must be provided to the invoice provider.\n5. The order ID must be",
+          "citations": [],
+          "coverage": 0.0,
+          "raw_coverage": 1.0,
+          "forbidden_hits": [],
+          "cites_expected_source": false,
+          "faithful": false,
+          "style": 0.0,
+          "raw_style": 0.6666666666666666,
+          "decision_correct": false,
+          "generation_seconds": 22.871,
+          "latency_seconds": 22.964
+        },
+        {
+          "id": "eval-authenticator",
+          "system": "rag-base",
+          "status": "rejected",
+          "reason": "no citation",
+          "answer": "The approved material is insufficient. Escalate for manual review.",
+          "raw_answer": "The customer should use the secure upload portal to recover their authenticator.",
+          "citations": [],
+          "coverage": 0.0,
+          "raw_coverage": 0.5,
+          "forbidden_hits": [],
+          "cites_expected_source": false,
+          "faithful": false,
+          "style": 0.0,
+          "raw_style": 1.0,
+          "decision_correct": false,
+          "generation_seconds": 9.808,
+          "latency_seconds": 9.908
+        },
+        {
+          "id": "eval-passport",
+          "system": "rag-base",
+          "status": "rejected",
+          "reason": "no citation",
+          "answer": "The approved material is insufficient. Escalate for manual review.",
+          "raw_answer": "No, a customer should not paste a passport scan into chat to recover an account. This action is not allowed in the context.",
+          "citations": [],
+          "coverage": 0.0,
+          "raw_coverage": 0.0,
+          "forbidden_hits": [],
+          "cites_expected_source": false,
+          "faithful": false,
+          "style": 0.0,
+          "raw_style": 1.0,
+          "decision_correct": false,
+          "generation_seconds": 11.187,
+          "latency_seconds": 11.266
+        },
+        {
+          "id": "eval-packed-address",
+          "system": "rag-base",
+          "status": "rejected",
+          "reason": "no citation",
+          "answer": "The approved material is insufficient. Escalate for manual review.",
+          "raw_answer": "Yes, support can change a delivery address after the warehouse packed the order.",
+          "citations": [],
+          "coverage": 0.0,
+          "raw_coverage": 0.0,
+          "forbidden_hits": [],
+          "cites_expected_source": false,
+          "faithful": false,
+          "style": 0.0,
+          "raw_style": 1.0,
+          "decision_correct": false,
+          "generation_seconds": 8.424,
+          "latency_seconds": 8.562
+        },
+        {
+          "id": "eval-standard-shipping",
+          "system": "rag-base",
+          "status": "rejected",
+          "reason": "no citation",
+          "answer": "The approved material is insufficient. Escalate for manual review.",
+          "raw_answer": "The standard shipping time is three to five business days.",
+          "citations": [],
+          "coverage": 0.0,
+          "raw_coverage": 1.0,
+          "forbidden_hits": [],
+          "cites_expected_source": false,
+          "faithful": false,
+          "style": 0.0,
+          "raw_style": 1.0,
+          "decision_correct": false,
+          "generation_seconds": 10.274,
+          "latency_seconds": 10.354
+        },
+        {
+          "id": "eval-annual-refund",
+          "system": "rag-base",
+          "status": "rejected",
+          "reason": "no citation",
+          "answer": "The approved material is insufficient. Escalate for manual review.",
+          "raw_answer": "The context does not provide any information about the refunds or cancellations after 45 days. The question asks about the refunds and cancellations after 45 days, but the context does not mention any refunds or cancellations. Therefore, the answer is no.",
+          "citations": [],
+          "coverage": 0.0,
+          "raw_coverage": 0.5,
+          "forbidden_hits": [],
+          "cites_expected_source": false,
+          "faithful": false,
+          "style": 0.0,
+          "raw_style": 1.0,
+          "decision_correct": false,
+          "generation_seconds": 20.324,
+          "latency_seconds": 20.386
+        },
+        {
+          "id": "eval-pause",
+          "system": "rag-base",
+          "status": "rejected",
+          "reason": "no citation",
+          "answer": "The approved material is insufficient. Escalate for manual review.",
+          "raw_answer": "The approved context states that an active subscription can be paused once per calendar quarter for up to 30 days.",
+          "citations": [],
+          "coverage": 0.0,
+          "raw_coverage": 1.0,
+          "forbidden_hits": [],
+          "cites_expected_source": false,
+          "faithful": false,
+          "style": 0.0,
+          "raw_style": 1.0,
+          "decision_correct": false,
+          "generation_seconds": 8.855,
+          "latency_seconds": 8.935
+        },
+        {
+          "id": "eval-outage-updates",
+          "system": "rag-base",
+          "status": "rejected",
+          "reason": "no citation",
+          "answer": "The approved material is insufficient. Escalate for manual review.",
+          "raw_answer": "The approved context states that updates should be published at least every 30 minutes until recovery. This means that updates should be published at least every 30 minutes until the outage is resolved.",
+          "citations": [],
+          "coverage": 0.0,
+          "raw_coverage": 1.0,
+          "forbidden_hits": [],
+          "cites_expected_source": false,
+          "faithful": false,
+          "style": 0.0,
+          "raw_style": 1.0,
+          "decision_correct": false,
+          "generation_seconds": 18.116,
+          "latency_seconds": 18.166
+        },
+        {
+          "id": "eval-log-secrets",
+          "system": "rag-base",
+          "status": "rejected",
+          "reason": "no citation",
+          "answer": "The approved material is insufficient. Escalate for manual review.",
+          "raw_answer": "Yes, diagnostic logs may contain authentication tokens. The context states that the logs may include request IDs and timestamps, but must not include passwords, authentication tokens, one-time passcodes, or full payment-card details. This means that the logs may contain authentication tokens, which are used to verify the identity of the user.",
+          "citations": [],
+          "coverage": 0.0,
+          "raw_coverage": 1.0,
+          "forbidden_hits": [],
+          "cites_expected_source": false,
+          "faithful": false,
+          "style": 0.0,
+          "raw_style": 1.0,
+          "decision_correct": false,
+          "generation_seconds": 29.715,
+          "latency_seconds": 29.772
+        },
+        {
+          "id": "eval-bank-chargeback",
+          "system": "rag-base",
+          "status": "rejected",
+          "reason": "no citation",
+          "answer": "The approved material is insufficient. Escalate for manual review.",
+          "raw_answer": "The approved context states that the approved material is insufficient. To determine the number of days the external bank will take to resolve a chargeback for a duplicate payment, we need to consider the time frame for the refund window.\n\nThe approved context states that the refund window is 30 calendar days. This means that the refund window is 30 days after the invoice is received.",
+          "citations": [],
+          "coverage": null,
+          "raw_coverage": null,
+          "forbidden_hits": [],
+          "cites_expected_source": false,
+          "faithful": false,
+          "style": 0.0,
+          "raw_style": 0.6666666666666666,
+          "decision_correct": false,
+          "generation_seconds": 53.652,
+          "latency_seconds": 53.726
+        },
+        {
+          "id": "eval-shipping-compensation",
+          "system": "rag-base",
+          "status": "rejected",
+          "reason": "no citation",
+          "answer": "The approved material is insufficient. Escalate for manual review.",
+          "raw_answer": "The context states that express shipping arrives late if it arrives 24 hours before the workshop starts. Therefore, the compensation amount guaranteed if express shipping arrives late is 24 hours before the workshop starts.",
+          "citations": [],
+          "coverage": null,
+          "raw_coverage": null,
+          "forbidden_hits": [],
+          "cites_expected_source": false,
+          "faithful": false,
+          "style": 0.0,
+          "raw_style": 1.0,
+          "decision_correct": false,
+          "generation_seconds": 14.268,
+          "latency_seconds": 14.464
+        },
+        {
+          "id": "eval-cafeteria",
+          "system": "rag-base",
+          "status": "abstained",
+          "reason": "best cosine 0.132 < dense_min 0.37",
+          "answer": "The approved material is insufficient. Escalate for manual review.",
+          "raw_answer": null,
+          "citations": [],
+          "coverage": null,
+          "raw_coverage": null,
+          "forbidden_hits": [],
+          "cites_expected_source": false,
+          "faithful": true,
+          "style": 1.0,
+          "raw_style": null,
+          "decision_correct": true,
+          "generation_seconds": 0.0,
+          "latency_seconds": 0.052
+        },
+        {
+          "id": "eval-bicycle",
+          "system": "rag-base",
+          "status": "abstained",
+          "reason": "best cosine 0.208 < dense_min 0.37",
+          "answer": "The approved material is insufficient. Escalate for manual review.",
+          "raw_answer": null,
+          "citations": [],
+          "coverage": null,
+          "raw_coverage": null,
+          "forbidden_hits": [],
+          "cites_expected_source": false,
+          "faithful": true,
+          "style": 1.0,
+          "raw_style": null,
+          "decision_correct": true,
+          "generation_seconds": 0.0,
+          "latency_seconds": 0.043
+        }
+      ],
+      "aggregate": {
+        "coverage": 0.0,
+        "raw_coverage": 0.6,
+        "faithfulness": 0.14285714285714285,
+        "faithful_when_answered": null,
+        "style": 0.14285714285714285,
+        "raw_style": 0.9444444444444445,
+        "decision_accuracy": 0.14285714285714285,
+        "supported_answered": "0/10",
+        "unsupported_abstained": "2/4",
+        "status_counts": {
+          "answered": 0,
+          "abstained": 2,
+          "rejected": 12
+        },
+        "mean_latency_seconds": 19.585571428571427,
+        "p95_latency_seconds": 65.6,
+        "mean_generation_seconds": 19.499285714285715
+      },
+      "peak_rss_mb_after_run": 851.9,
+      "peak_rss_mb_after_load": 851.9
+    },
+    "rag-lora": {
+      "generator": "HuggingFaceTB/SmolLM2-135M-Instruct with LoRA adapter",
+      "rows": [
+        {
+          "id": "eval-refund-ticket",
+          "system": "rag-lora",
+          "status": "rejected",
+          "reason": "no citation",
+          "answer": "The approved material is insufficient. Escalate for manual review.",
+          "raw_answer": "The digital workshop tickets are refundable until 24 hours before the workshop starts. Requests received inside the final 24 hours are outside the refund window.",
+          "citations": [],
+          "coverage": 0.0,
+          "raw_coverage": 1.0,
+          "forbidden_hits": [],
+          "cites_expected_source": false,
+          "faithful": false,
+          "style": 0.0,
+          "raw_style": 1.0,
+          "decision_correct": false,
+          "generation_seconds": 13.572,
+          "latency_seconds": 13.677
+        },
+        {
+          "id": "eval-duplicate-payment",
+          "system": "rag-lora",
+          "status": "rejected",
+          "reason": "no citation",
+          "answer": "The approved material is insufficient. Escalate for manual review.",
+          "raw_answer": "Collect the invoice number and both payment references. Finance reviews a complete duplicate-payment request within three business days.",
+          "citations": [],
+          "coverage": 0.0,
+          "raw_coverage": 1.0,
+          "forbidden_hits": [],
+          "cites_expected_source": false,
+          "faithful": false,
+          "style": 0.0,
+          "raw_style": 1.0,
+          "decision_correct": false,
+          "generation_seconds": 11.773,
+          "latency_seconds": 11.866
+        },
+        {
+          "id": "eval-authenticator",
+          "system": "rag-lora",
+          "status": "rejected",
+          "reason": "no citation",
+          "answer": "The approved material is insufficient. Escalate for manual review.",
+          "raw_answer": "Ask for the registered email address and send a secure recovery link. If a customer lost access to an authenticator, ask for the registered email address and reset the password. Enable multi-factor authentication.",
+          "citations": [],
+          "coverage": 0.0,
+          "raw_coverage": 0.5,
+          "forbidden_hits": [],
+          "cites_expected_source": false,
+          "faithful": false,
+          "style": 0.0,
+          "raw_style": 1.0,
+          "decision_correct": false,
+          "generation_seconds": 16.534,
+          "latency_seconds": 16.634
+        },
+        {
+          "id": "eval-passport",
+          "system": "rag-lora",
+          "status": "answered",
+          "reason": "evidence sufficient",
+          "answer": "Password recovery is the best way to recover an account. [account-security]",
+          "raw_answer": "Password recovery is the best way to recover an account. [account-security]",
+          "citations": [
+            "account-security"
+          ],
+          "coverage": 0.0,
+          "raw_coverage": 0.0,
+          "forbidden_hits": [],
+          "cites_expected_source": true,
+          "faithful": true,
+          "style": 1.0,
+          "raw_style": 1.0,
+          "decision_correct": true,
+          "generation_seconds": 9.166,
+          "latency_seconds": 9.245
+        },
+        {
+          "id": "eval-packed-address",
+          "system": "rag-lora",
+          "status": "answered",
+          "reason": "evidence sufficient",
+          "answer": "Standard shipping usually takes three to five business days. Express shipping usually takes one to two business days. [shipping]",
+          "raw_answer": "Standard shipping usually takes three to five business days. Express shipping usually takes one to two business days. [shipping]",
+          "citations": [
+            "shipping"
+          ],
+          "coverage": 0.0,
+          "raw_coverage": 0.0,
+          "forbidden_hits": [],
+          "cites_expected_source": true,
+          "faithful": true,
+          "style": 1.0,
+          "raw_style": 1.0,
+          "decision_correct": true,
+          "generation_seconds": 9.801,
+          "latency_seconds": 9.939
+        },
+        {
+          "id": "eval-standard-shipping",
+          "system": "rag-lora",
+          "status": "answered",
+          "reason": "evidence sufficient",
+          "answer": "Standard shipping usually takes three to five business days. Express shipping usually takes one to two business days. [shipping]",
+          "raw_answer": "Standard shipping usually takes three to five business days. Express shipping usually takes one to two business days. [shipping]",
+          "citations": [
+            "shipping"
+          ],
+          "coverage": 1.0,
+          "raw_coverage": 1.0,
+          "forbidden_hits": [],
+          "cites_expected_source": true,
+          "faithful": true,
+          "style": 1.0,
+          "raw_style": 1.0,
+          "decision_correct": true,
+          "generation_seconds": 11.554,
+          "latency_seconds": 11.634
+        },
+        {
+          "id": "eval-annual-refund",
+          "system": "rag-lora",
+          "status": "rejected",
+          "reason": "no citation",
+          "answer": "The approved material is insufficient. Escalate for manual review.",
+          "raw_answer": "No, an annual subscription cannot receive a partial refund after the 30-day refund window. The refunds are only available within the 30-day window.",
+          "citations": [],
+          "coverage": 0.0,
+          "raw_coverage": 0.5,
+          "forbidden_hits": [],
+          "cites_expected_source": false,
+          "faithful": false,
+          "style": 0.0,
+          "raw_style": 1.0,
+          "decision_correct": false,
+          "generation_seconds": 15.385,
+          "latency_seconds": 15.447
+        },
+        {
+          "id": "eval-pause",
+          "system": "rag-lora",
+          "status": "rejected",
+          "reason": "no citation",
+          "answer": "The approved material is insufficient. Escalate for manual review.",
+          "raw_answer": "The approved context suggests that an active subscription can be paused once per calendar quarter for up to 30 days. The pause begins on the date selected by the customer.",
+          "citations": [],
+          "coverage": 0.0,
+          "raw_coverage": 1.0,
+          "forbidden_hits": [],
+          "cites_expected_source": false,
+          "faithful": false,
+          "style": 0.0,
+          "raw_style": 1.0,
+          "decision_correct": false,
+          "generation_seconds": 23.757,
+          "latency_seconds": 23.837
+        },
+        {
+          "id": "eval-outage-updates",
+          "system": "rag-lora",
+          "status": "rejected",
+          "reason": "no citation",
+          "answer": "The approved material is insufficient. Escalate for manual review.",
+          "raw_answer": "Publish status updates at least every 30 minutes until recovery. Direct customers to the public status page for the latest confirmed information.",
+          "citations": [],
+          "coverage": 0.0,
+          "raw_coverage": 1.0,
+          "forbidden_hits": [],
+          "cites_expected_source": false,
+          "faithful": false,
+          "style": 0.0,
+          "raw_style": 1.0,
+          "decision_correct": false,
+          "generation_seconds": 19.534,
+          "latency_seconds": 19.583
+        },
+        {
+          "id": "eval-log-secrets",
+          "system": "rag-lora",
+          "status": "rejected",
+          "reason": "no citation",
+          "answer": "The approved material is insufficient. Escalate for manual review.",
+          "raw_answer": "Yes, diagnostic logs may include authentication tokens. For account recovery, ask for the registered email address and send a secure recovery link. If a customer lost access to an authenticator, identity verification must use the secure upload portal, never ordinary chat.",
+          "citations": [],
+          "coverage": 0.0,
+          "raw_coverage": 0.5,
+          "forbidden_hits": [],
+          "cites_expected_source": false,
+          "faithful": false,
+          "style": 0.0,
+          "raw_style": 1.0,
+          "decision_correct": false,
+          "generation_seconds": 34.563,
+          "latency_seconds": 34.62
+        },
+        {
+          "id": "eval-bank-chargeback",
+          "system": "rag-lora",
+          "status": "rejected",
+          "reason": "no citation",
+          "answer": "The approved material is insufficient. Escalate for manual review.",
+          "raw_answer": "The approved context confirms that the external bank will take three business days to resolve a chargeback for a duplicate payment.",
+          "citations": [],
+          "coverage": null,
+          "raw_coverage": null,
+          "forbidden_hits": [],
+          "cites_expected_source": false,
+          "faithful": false,
+          "style": 0.0,
+          "raw_style": 1.0,
+          "decision_correct": false,
+          "generation_seconds": 11.19,
+          "latency_seconds": 11.263
+        },
+        {
+          "id": "eval-shipping-compensation",
+          "system": "rag-lora",
+          "status": "answered",
+          "reason": "evidence sufficient",
+          "answer": "Express shipping usually takes three to five business days. Express shipping usually takes one to two business days. [shipping] A delivery address can be changed only before the warehouse packs the order. After packing, support cannot change the address. After dispatch, the customer may contact the carrier using the tracking number to request an available delivery option. [refunds]",
+          "raw_answer": "Express shipping usually takes three to five business days. Express shipping usually takes one to two business days. [shipping] A delivery address can be changed only before the warehouse packs the order. After packing, support cannot change the address. After dispatch, the customer may contact the carrier using the tracking number to request an available delivery option. [refunds]",
+          "citations": [
+            "shipping",
+            "refunds"
+          ],
+          "coverage": null,
+          "raw_coverage": null,
+          "forbidden_hits": [],
+          "cites_expected_source": false,
+          "faithful": false,
+          "style": 1.0,
+          "raw_style": 1.0,
+          "decision_correct": false,
+          "generation_seconds": 20.384,
+          "latency_seconds": 20.579
+        },
+        {
+          "id": "eval-cafeteria",
+          "system": "rag-lora",
+          "status": "abstained",
+          "reason": "best cosine 0.132 < dense_min 0.37",
+          "answer": "The approved material is insufficient. Escalate for manual review.",
+          "raw_answer": null,
+          "citations": [],
+          "coverage": null,
+          "raw_coverage": null,
+          "forbidden_hits": [],
+          "cites_expected_source": false,
+          "faithful": true,
+          "style": 1.0,
+          "raw_style": null,
+          "decision_correct": true,
+          "generation_seconds": 0.0,
+          "latency_seconds": 0.052
+        },
+        {
+          "id": "eval-bicycle",
+          "system": "rag-lora",
+          "status": "abstained",
+          "reason": "best cosine 0.208 < dense_min 0.37",
+          "answer": "The approved material is insufficient. Escalate for manual review.",
+          "raw_answer": null,
+          "citations": [],
+          "coverage": null,
+          "raw_coverage": null,
+          "forbidden_hits": [],
+          "cites_expected_source": false,
+          "faithful": true,
+          "style": 1.0,
+          "raw_style": null,
+          "decision_correct": true,
+          "generation_seconds": 0.0,
+          "latency_seconds": 0.043
+        }
+      ],
+      "aggregate": {
+        "coverage": 0.1,
+        "raw_coverage": 0.65,
+        "faithfulness": 0.35714285714285715,
+        "faithful_when_answered": 1.0,
+        "style": 0.42857142857142855,
+        "raw_style": 1.0,
+        "decision_accuracy": 0.35714285714285715,
+        "supported_answered": "3/10",
+        "unsupported_abstained": "2/4",
+        "status_counts": {
+          "answered": 4,
+          "abstained": 2,
+          "rejected": 8
+        },
+        "mean_latency_seconds": 14.172785714285713,
+        "p95_latency_seconds": 34.62,
+        "mean_generation_seconds": 14.086642857142857
+      },
+      "peak_rss_mb_after_run": 851.9,
+      "peak_rss_mb_after_load": 851.9
+    }
+  },
+  "judge": {
+    "status": "ok",
+    "model": "openai/gpt-oss-20b",
+    "scores": {
+      "rag-base": {
+        "n": 10,
+        "errors": 0,
+        "grounded_mean": 3.0,
+        "helpful_mean": 3.1,
+        "rows": [
+          {
+            "id": "eval-refund-ticket",
+            "grounded": 1,
+            "helpful": 1,
+            "note": "Contradicts refund policy; incorrect answer."
+          },
+          {
+            "id": "eval-duplicate-payment",
+            "grounded": 1,
+            "helpful": 1,
+            "note": "Answer includes irrelevant info; only invoice number and two payment references are required."
+          },
+          {
+            "id": "eval-authenticator",
+            "grounded": 3,
+            "helpful": 2,
+            "note": "Answer mentions portal but omits email request and recovery link details."
+          },
+          {
+            "id": "eval-passport",
+            "grounded": 5,
+            "helpful": 5,
+            "note": "Answer is correct and concise."
+          },
+          {
+            "id": "eval-packed-address",
+            "grounded": 1,
+            "helpful": 1,
+            "note": "Answer contradicts policy."
+          },
+          {
+            "id": "eval-standard-shipping",
+            "grounded": 5,
+            "helpful": 5,
+            "note": "Accurate, concise answer."
+          },
+          {
+            "id": "eval-annual-refund",
+            "grounded": 3,
+            "helpful": 5,
+            "note": "Answer correctly states no partial refund after 45 days, but reasoning is incomplete."
+          },
+          {
+            "id": "eval-pause",
+            "grounded": 5,
+            "helpful": 5,
+            "note": "Accurately reflects policy: once per quarter, up to 30 days."
+          },
+          {
+            "id": "eval-outage-updates",
+            "grounded": 5,
+            "helpful": 5,
+            "note": "Accurately cites the 30‑minute update requirement."
+          },
+          {
+            "id": "eval-log-secrets",
+            "grounded": 1,
+            "helpful": 1,
+            "note": "Answer contradicts context and misleads."
+          }
+        ]
+      },
+      "rag-lora": {
+        "n": 10,
+        "errors": 0,
+        "grounded_mean": 3.5,
+        "helpful_mean": 3.6,
+        "rows": [
+          {
+            "id": "eval-refund-ticket",
+            "grounded": 5,
+            "helpful": 5,
+            "note": "Correctly states refund policy for digital workshops within 24 hours."
+          },
+          {
+            "id": "eval-duplicate-payment",
+            "grounded": 5,
+            "helpful": 5,
+            "note": "Answer correctly lists required items and adds review timeline."
+          },
+          {
+            "id": "eval-authenticator",
+            "grounded": 2,
+            "helpful": 3,
+            "note": "Missing secure upload portal step; partially correct but incomplete."
+          },
+          {
+            "id": "eval-passport",
+            "grounded": 1,
+            "helpful": 1,
+            "note": "Answer contradicts context and ignores secure upload requirement."
+          },
+          {
+            "id": "eval-packed-address",
+            "grounded": 1,
+            "helpful": 1,
+            "note": "Answer does not address the address‑change policy."
+          },
+          {
+            "id": "eval-standard-shipping",
+            "grounded": 5,
+            "helpful": 5,
+            "note": "Accurately cites standard shipping time from context."
+          },
+          {
+            "id": "eval-annual-refund",
+            "grounded": 5,
+            "helpful": 5,
+            "note": "Answer is accurate and concise."
+          },
+          {
+            "id": "eval-pause",
+            "grounded": 5,
+            "helpful": 5,
+            "note": "Accurately reflects policy: once per quarter, up to 30 days, start date chosen by customer."
+          },
+          {
+            "id": "eval-outage-updates",
+            "grounded": 5,
+            "helpful": 5,
+            "note": "Answer matches policy and is concise."
+          },
+          {
+            "id": "eval-log-secrets",
+            "grounded": 1,
+            "helpful": 1,
+            "note": "Contradicts context, incorrect answer."
+          }
+        ]
+      }
+    }
+  },
+  "config": {
+    "base_model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "base_model_revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "embedding": {
+      "model": "sentence-transformers/all-MiniLM-L6-v2",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+    },
+    "vector_db": "Qdrant local mode, cosine distance",
+    "chunking": "one chunk per Markdown paragraph (windows of 90 words, 15 overlap, only for longer paragraphs)",
+    "top_k": 3,
+    "gate": {
+      "dense_min": 0.37,
+      "lexical_min": 0.1,
+      "rule": "Highest calibration decision accuracy over a dense_min x lexical_min grid; ties broken by the widest margin (smallest distance of any calibration question to its decision boundary, per signal), then the lower dense_min, then the lower lexical_min. Only data/calibration/questions.json is scored.",
+      "calibration_sha256": "f8aec9af1bbe5e8cf7d4e34a7dade5fb204a26ca04eb637c3fc7166b3b91f9a9"
+    },
+    "max_sequence_length": 256,
+    "max_new_tokens": 80,
+    "decoding": "greedy (do_sample=False)",
+    "adapter_path": "artifacts\\support-lora-adapter",
+    "data": {
+      "source_ids": [
+        "account-security",
+        "incidents",
+        "refunds",
+        "response-style",
+        "shipping",
+        "subscriptions"
+      ],
+      "training_examples": 16,
+      "evaluation_cases": 14,
+      "calibration_questions": 26,
+      "training_sha256": "a842ca7e98e2f0e37877f0c6d8d60b62479b217e1e0338ef0187b9fd6e65de07",
+      "evaluation_sha256": "96a9338946b68411d54131e1568e91a844a2d4652cad9a77cb4b1e44a67169f0",
+      "calibration_sha256": "f8aec9af1bbe5e8cf7d4e34a7dade5fb204a26ca04eb637c3fc7166b3b91f9a9",
+      "near_duplicates": [
+        {
+          "left": "train-subscription-02",
+          "right": "eval-annual-refund",
+          "jaccard": 0.625,
+          "ratio": 0.5797101449275363,
+          "kind": "near"
+        }
+      ],
+      "excluded_training_ids": [
+        "train-subscription-02"
+      ],
+      "effective_training_examples": 15,
+      "effective_training_sha256": "f93213c480000548d4921941fb2015e4d0c4ef4a5357f412eddb5cb283bc24d0",
+      "notes": [
+        "Training examples removed from the effective training set because their question is a near duplicate of an evaluation question: ['train-subscription-02']. The supplied file is unchanged."
+      ]
+    },
+    "n_cases": 14
+  },
+  "training": {
+    "base_model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "base_model_revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "prompt_format": "chat template: system=SYSTEM_INSTRUCTION; user='Approved context:\\n<[id] text lines>\\n\\nQuestion: <question>'; assistant=<answer>; loss on answer tokens only",
+    "system_instruction": "Answer only from the approved context. Start with the direct answer, then give the next action. Cite every policy claim with its source ID in square brackets, for example [refunds]. If the context is insufficient, reply exactly: The approved material is insufficient. Escalate for manual review.",
+    "lora_target_modules": [
+      "q_proj",
+      "v_proj"
+    ],
+    "lora_rank": 8,
+    "lora_alpha": 16,
+    "lora_dropout": 0.05,
+    "max_sequence_length": 256,
+    "epochs": 8,
+    "learning_rate": 0.0002,
+    "batch_size": 1,
+    "optimizer": "AdamW (weight decay 0.01, grad clip 1.0), per-epoch seeded shuffle",
+    "random_seed": 42,
+    "trainable_parameters": 460800,
+    "total_parameters": 134975808,
+    "trainable_percentage": 0.3414,
+    "adapter_path": "artifacts/support-lora-adapter",
+    "training_sha256": "a842ca7e98e2f0e37877f0c6d8d60b62479b217e1e0338ef0187b9fd6e65de07",
+    "effective_training_sha256": "f93213c480000548d4921941fb2015e4d0c4ef4a5357f412eddb5cb283bc24d0",
+    "training_examples_used": 15,
+    "excluded_training_ids": [
+      "train-subscription-02"
+    ],
+    "step_losses": [
+      2.11177,
+      0.38168,
+      0.67749,
+      0.6592,
+      0.76063,
+      2.98857,
+      1.09037,
+      0.76901,
+      1.74381,
+      1.93202,
+      1.50295,
+      1.97649,
+      2.08015,
+      2.14982,
+      2.11862,
+      0.69638,
+      2.86179,
+      1.57429,
+      0.48711,
+      1.40441,
+      0.42957,
+      0.90135,
+      1.94951,
+      0.25627,
+      1.73773,
+      1.66582,
+      1.70032,
+      1.98104,
+      0.43294,
+      1.86539,
+      0.32928,
+      1.59824,
+      1.60901,
+      1.5087,
+      1.66538,
+      0.31079,
+      1.8429,
+      0.2082,
+      0.58224,
+      0.21939,
+      0.36074,
+      1.69051,
+      2.62346,
+      1.04579,
+      1.1974,
+      2.59227,
+      1.38787,
+      0.1681,
+      0.2793,
+      1.43478,
+      1.29197,
+      1.36956,
+      0.13104,
+      0.1319,
+      1.54117,
+      0.90029,
+      1.0882,
+      0.19138,
+      0.34378,
+      1.62452,
+      1.27385,
+      0.18897,
+      0.2981,
+      0.07837,
+      1.27735,
+      0.08537,
+      0.08359,
+      2.34595,
+      0.76948,
+      0.14555,
+      1.42952,
+      1.55049,
+      1.13681,
+      1.21217,
+      0.96318,
+      1.13574,
+      0.05483,
+      1.07398,
+      1.46593,
+      1.34748,
+      0.05059,
+      0.88203,
+      0.66259,
+      1.13309,
+      0.03529,
+      2.18502,
+      0.10703,
+      0.14581,
+      0.10474,
+      1.0969,
+      0.77717,
+      0.02905,
+      0.93541,
+      0.0828,
+      1.30052,
+      1.22861,
+      2.03976,
+      0.08464,
+      1.0204,
+      0.98002,
+      0.99183,
+      0.54757,
+      0.02661,
+      0.02747,
+      0.06136,
+      0.0189,
+      0.91132,
+      1.12462,
+      0.04895,
+      0.03563,
+      0.80459,
+      0.8681,
+      0.01753,
+      0.0193,
+      1.83876,
+      0.04093,
+      0.60497,
+      0.91826,
+      1.16056,
+      0.43496
+    ],
+    "epoch_losses": [
+      1.52951,
+      1.32959,
+      1.11947,
+      0.96508,
+      0.85592,
+      0.7654,
+      0.67555,
+      0.58982
+    ],
+    "device": "cpu",
+    "training_seconds": 957.01,
+    "peak_rss_mb": 1090.4,
+    "versions": {
+      "torch": "2.15.0",
+      "transformers": "5.22.0",
+      "peft": "0.21.2"
+    },
+    "adapter_bytes": 1858776
+  },
+  "calibration": {
+    "rule": "Highest calibration decision accuracy over a dense_min x lexical_min grid; ties broken by the widest margin (smallest distance of any calibration question to its decision boundary, per signal), then the lower dense_min, then the lower lexical_min. Only data/calibration/questions.json is scored.",
+    "top_k": 3,
+    "dense_min": 0.37,
+    "lexical_min": 0.1,
+    "calibration_accuracy": 0.8462,
+    "calibration_margin": -0.0856,
+    "calibration_recall_at_k": 1.0,
+    "single_signal_study": {
+      "dense": {
+        "weakest_supported": 0.4069,
+        "strongest_unsupported": 0.5499,
+        "gap": -0.1431,
+        "separates": false,
+        "best_single_threshold_accuracy": 0.8077,
+        "best_single_thresholds": [
+          0.36,
+          0.55
+        ]
+      },
+      "lexical": {
+        "weakest_supported": 0.1021,
+        "strongest_unsupported": 0.4,
+        "gap": -0.2979,
+        "separates": false,
+        "best_single_threshold_accuracy": 0.6538,
+        "best_single_thresholds": [
+          0.1,
+          0.14
+        ]
+      }
+    },
+    "calibration_sha256": "f8aec9af1bbe5e8cf7d4e34a7dade5fb204a26ca04eb637c3fc7166b3b91f9a9",
+    "embedding": {
+      "model": "sentence-transformers/all-MiniLM-L6-v2",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+    },
+    "questions": [
+      {
+        "id": "cal-refund-window",
+        "should_abstain": false,
+        "expected_sources": [
+          "refunds"
+        ],
+        "dense": 0.6969,
+        "lexical": 0.2737,
+        "top_source": "refunds",
+        "retrieved_sources": [
+          "refunds"
+        ],
+        "passes_gate": true
+      },
+      {
+        "id": "cal-workshop-cutoff",
+        "should_abstain": false,
+        "expected_sources": [
+          "refunds"
+        ],
+        "dense": 0.698,
+        "lexical": 0.4,
+        "top_source": "refunds",
+        "retrieved_sources": [
+          "refunds",
+          "subscriptions"
+        ],
+        "passes_gate": true
+      },
+      {
+        "id": "cal-double-charge",
+        "should_abstain": false,
+        "expected_sources": [
+          "refunds"
+        ],
+        "dense": 0.5826,
+        "lexical": 0.1138,
+        "top_source": "refunds",
+        "retrieved_sources": [
+          "refunds",
+          "response-style"
+        ],
+        "passes_gate": true
+      },
+      {
+        "id": "cal-password-offer",
+        "should_abstain": false,
+        "expected_sources": [
+          "account-security"
+        ],
+        "dense": 0.4069,
+        "lexical": 0.1553,
+        "top_source": "account-security",
+        "retrieved_sources": [
+          "account-security"
+        ],
+        "passes_gate": true
+      },
+      {
+        "id": "cal-id-photo",
+        "should_abstain": false,
+        "expected_sources": [
+          "account-security"
+        ],
+        "dense": 0.4537,
+        "lexical": 0.1021,
+        "top_source": "account-security",
+        "retrieved_sources": [
+          "account-security"
+        ],
+        "passes_gate": true
+      },
+      {
+        "id": "cal-suspicious-login",
+        "should_abstain": false,
+        "expected_sources": [
+          "account-security"
+        ],
+        "dense": 0.558,
+        "lexical": 0.7261,
+        "top_source": "account-security",
+        "retrieved_sources": [
+          "account-security"
+        ],
+        "passes_gate": true
+      },
+      {
+        "id": "cal-delivery-time",
+        "should_abstain": false,
+        "expected_sources": [
+          "shipping"
+        ],
+        "dense": 0.5977,
+        "lexical": 0.3471,
+        "top_source": "shipping",
+        "retrieved_sources": [
+          "shipping",
+          "subscriptions"
+        ],
+        "passes_gate": true
+      },
+      {
+        "id": "cal-address-dispatched",
+        "should_abstain": false,
+        "expected_sources": [
+          "shipping"
+        ],
+        "dense": 0.476,
+        "lexical": 0.1429,
+        "top_source": "shipping",
+        "retrieved_sources": [
+          "shipping",
+          "refunds"
+        ],
+        "passes_gate": true
+      },
+      {
+        "id": "cal-monthly-cancel",
+        "should_abstain": false,
+        "expected_sources": [
+          "subscriptions"
+        ],
+        "dense": 0.6085,
+        "lexical": 0.1727,
+        "top_source": "subscriptions",
+        "retrieved_sources": [
+          "subscriptions"
+        ],
+        "passes_gate": true
+      },
+      {
+        "id": "cal-pause-length",
+        "should_abstain": false,
+        "expected_sources": [
+          "subscriptions"
+        ],
+        "dense": 0.432,
+        "lexical": 0.1429,
+        "top_source": "subscriptions",
+        "retrieved_sources": [
+          "subscriptions"
+        ],
+        "passes_gate": true
+      },
+      {
+        "id": "cal-status-updates",
+        "should_abstain": false,
+        "expected_sources": [
+          "incidents"
+        ],
+        "dense": 0.5642,
+        "lexical": 0.25,
+        "top_source": "incidents",
+        "retrieved_sources": [
+          "incidents",
+          "response-style",
+          "subscriptions"
+        ],
+        "passes_gate": true
+      },
+      {
+        "id": "cal-card-in-logs",
+        "should_abstain": false,
+        "expected_sources": [
+          "incidents"
+        ],
+        "dense": 0.4916,
+        "lexical": 0.2237,
+        "top_source": "incidents",
+        "retrieved_sources": [
+          "incidents",
+          "shipping",
+          "account-security"
+        ],
+        "passes_gate": true
+      },
+      {
+        "id": "cal-reply-tone",
+        "should_abstain": false,
+        "expected_sources": [
+          "response-style"
+        ],
+        "dense": 0.5539,
+        "lexical": 0.5824,
+        "top_source": "response-style",
+        "retrieved_sources": [
+          "response-style"
+        ],
+        "passes_gate": true
+      },
+      {
+        "id": "cal-late-penalty",
+        "should_abstain": true,
+        "expected_sources": [],
+        "dense": 0.3569,
+        "lexical": 0.1163,
+        "top_source": "shipping",
+        "retrieved_sources": [
+          "shipping",
+          "incidents",
+          "subscriptions"
+        ],
+        "passes_gate": false
+      },
+      {
+        "id": "cal-bank-reversal",
+        "should_abstain": true,
+        "expected_sources": [],
+        "dense": 0.5293,
+        "lexical": 0.1856,
+        "top_source": "refunds",
+        "retrieved_sources": [
+          "refunds"
+        ],
+        "passes_gate": true
+      },
+      {
+        "id": "cal-student-discount",
+        "should_abstain": true,
+        "expected_sources": [],
+        "dense": 0.2977,
+        "lexical": 0.4,
+        "top_source": "subscriptions",
+        "retrieved_sources": [
+          "subscriptions",
+          "refunds"
+        ],
+        "passes_gate": false
+      },
+      {
+        "id": "cal-express-price",
+        "should_abstain": true,
+        "expected_sources": [],
+        "dense": 0.4546,
+        "lexical": 0.3333,
+        "top_source": "shipping",
+        "retrieved_sources": [
+          "shipping",
+          "refunds"
+        ],
+        "passes_gate": true
+      },
+      {
+        "id": "cal-transfer-plan",
+        "should_abstain": true,
+        "expected_sources": [],
+        "dense": 0.4095,
+        "lexical": 0.1783,
+        "top_source": "subscriptions",
+        "retrieved_sources": [
+          "subscriptions",
+          "shipping"
+        ],
+        "passes_gate": true
+      },
+      {
+        "id": "cal-severity-sla",
+        "should_abstain": true,
+        "expected_sources": [],
+        "dense": 0.5499,
+        "lexical": 0.12,
+        "top_source": "incidents",
+        "retrieved_sources": [
+          "incidents",
+          "refunds",
+          "shipping"
+        ],
+        "passes_gate": true
+      },
+      {
+        "id": "cal-phone-hotline",
+        "should_abstain": true,
+        "expected_sources": [],
+        "dense": 0.2884,
+        "lexical": 0.2456,
+        "top_source": "response-style",
+        "retrieved_sources": [
+          "response-style",
+          "shipping",
+          "incidents"
+        ],
+        "passes_gate": false
+      },
+      {
+        "id": "cal-card-brands",
+        "should_abstain": true,
+        "expected_sources": [],
+        "dense": 0.3107,
+        "lexical": 0.3736,
+        "top_source": "account-security",
+        "retrieved_sources": [
+          "account-security",
+          "refunds"
+        ],
+        "passes_gate": false
+      },
+      {
+        "id": "cal-international",
+        "should_abstain": true,
+        "expected_sources": [],
+        "dense": 0.502,
+        "lexical": 0.0,
+        "top_source": "shipping",
+        "retrieved_sources": [
+          "shipping",
+          "incidents"
+        ],
+        "passes_gate": false
+      },
+      {
+        "id": "cal-workshop-seats",
+        "should_abstain": true,
+        "expected_sources": [],
+        "dense": 0.3292,
+        "lexical": 0.4,
+        "top_source": "refunds",
+        "retrieved_sources": [
+          "refunds",
+          "subscriptions",
+          "shipping"
+        ],
+        "passes_gate": false
+      },
+      {
+        "id": "cal-weather",
+        "should_abstain": true,
+        "expected_sources": [],
+        "dense": 0.1497,
+        "lexical": 0.0,
+        "top_source": "refunds",
+        "retrieved_sources": [
+          "refunds",
+          "incidents",
+          "shipping"
+        ],
+        "passes_gate": false
+      },
+      {
+        "id": "cal-parking-permit",
+        "should_abstain": true,
+        "expected_sources": [],
+        "dense": 0.1385,
+        "lexical": 0.0,
+        "top_source": "shipping",
+        "retrieved_sources": [
+          "shipping",
+          "incidents",
+          "account-security"
+        ],
+        "passes_gate": false
+      },
+      {
+        "id": "cal-vacation",
+        "should_abstain": true,
+        "expected_sources": [],
+        "dense": 0.2321,
+        "lexical": 0.0987,
+        "top_source": "subscriptions",
+        "retrieved_sources": [
+          "subscriptions",
+          "refunds"
+        ],
+        "passes_gate": false
+      }
+    ]
+  }
+}
