@@ -39,3 +39,17 @@ def retriever(settings: Settings) -> Retriever:
     return Retriever(
         settings, embedder=FakeHashEmbedder(), gate=Gate(dense_min=0.2, lexical_min=0.3)
     )
+
+
+class ScriptedGenerator:
+    """TEST DOUBLE ONLY: returns a canned reply (or one per question). Not a model."""
+
+    label = "scripted test generator"
+
+    def __init__(self, reply: str | dict[str, str]) -> None:
+        self.reply = reply
+        self.calls: list[str] = []
+
+    def generate(self, question, hits):
+        self.calls.append(question)
+        return self.reply if isinstance(self.reply, str) else self.reply[question]
