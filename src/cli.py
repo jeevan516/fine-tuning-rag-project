@@ -76,3 +76,23 @@ def calibrate(freeze: bool, check: bool) -> None:
     if freeze:
         (settings.reports_dir / "calibration.md").write_text(text, encoding="utf-8")
         click.echo(f"frozen -> {settings.decision_file}")
+
+
+@main.command()
+def train() -> None:
+    """Train the LoRA adapter (CPU is fine) and write artifacts/<adapter>/training_summary.json."""
+    from .generation import LocalModelGenerator
+    from .training import train_adapter
+
+    settings = Settings.from_env()
+    summary = train_adapter(settings)
+    click.echo(
+        f"trained {summary.trainable_parameters:,} of {summary.total_parameters:,} parameters "
+        f"({summary.trainable_percentage}%) on {summary.training_examples_used} examples, "
+        f"device {summary.device}, {summary.training_seconds}s, peak RSS {summary.peak_rss_mb} MB"
+    )
+    click.echo(f"loss {summary.epoch_losses[0]:.3f} -> {summary.epoch_losses[-1]:.3f}")
+    click.echo(f"adapter: {summary.adapter_path}")
+    # Reload check: the adapter must load for inference under the provenance rules.
+    generator = LocalModelGenerator(settings, use_adapter=True)
+    click.echo(f"reload ok: {generator.label}")
