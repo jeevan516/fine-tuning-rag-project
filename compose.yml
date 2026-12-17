@@ -1,0 +1,35 @@
+# Local stack:  docker compose up -d --build   ->  http://127.0.0.1:8828
+# The image bakes in both models and the trained adapter (build from this folder after `python -m src train`).
+name: twin-desk
+
+services:
+  twin-desk:
+    container_name: twin-desk
+    build: .
+    image: localhost:5000/twin-desk:latest
+    pull_policy: never
+    restart: unless-stopped
+    # Docker Desktop here has run out of address pools for new compose networks, so this single container uses
+    # the default bridge. It needs no other service.
+    network_mode: bridge
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    read_only: true
+    tmpfs: [/tmp]
+    environment:
+      TWIN_IDLE_SECONDS: ${TWIN_IDLE_SECONDS:-600}   # models unload after this many idle seconds
+      TWIN_RATE_PER_MINUTE: ${TWIN_RATE_PER_MINUTE:-30}
+    ports:
+      - "127.0.0.1:8828:8828"
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8828 && printf 'GET /healthz HTTP/1.0\\r\\nHost: 127.0.0.1\\r\\n\\r\\n' >&3 && head -c 12 <&3 | grep -q ' 200'"]
+      interval: 30s
+      timeout: 30s
+      start_period: 60s
+      retries: 5
+    pids_limit: 256
+    mem_limit: 1g  # idle ~150 MB; one live question loads torch + MiniLM + SmolLM2 (see README for measured numbers)
+    cpus: 2
+    logging:
+      driver: json-file
+      options: {max-size: "5m", max-file: "3"}

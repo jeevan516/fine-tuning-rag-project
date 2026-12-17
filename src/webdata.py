@@ -255,7 +255,10 @@ def recorded_ask(
     """A benchmark case as the same payload the live Ask endpoints produce (for the static demo)."""
     return {
         "question": case["question"],
+        "source": "benchmark",
         "evidence": {
+            "seconds": None,
+            "expected_sources": case["expected_sources"],
             "hits": case["evidence"],
             "gate": case["gate"]
             | {

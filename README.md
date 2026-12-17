@@ -48,6 +48,8 @@ uv run python -m src evaluate --judge   # adds the separate Groq LLM-judge metri
 uv run python -m src evaluate --from-trace   # rebuild the report from the stored trace without running models
 uv run python -m src track              # log the trace to MLflow experiment fine-tuning-rag (no-op if unreachable)
 
+uv run python -m src serve              # Twin Desk web app on http://127.0.0.1:8828 (models load on the first live question)
+
 uv run pytest                           # offline, deterministic (fake embedder / scripted generator, clearly labelled)
 uv run ruff check .
 ```
@@ -91,6 +93,27 @@ Retrieval (shared): recall@3 1.000, MRR 1.000. The gate stopped 2 of 4 unsupport
   adapter cannot fix that.
 - The 135M model with 15 training examples is a weak generator; some served adapter answers are cited but off-target.
   The suggested next experiment (larger held-out set, several seeds, retrieval-shaped training contexts) is in the report.
+
+## Twin Desk (web app, container, public demo)
+
+One support question, the same retrieved evidence, two answers side by side: baseline RAG (`rag-base`) and the LoRA hybrid
+(`rag-lora`), each with status (answered / abstained / rejected), cited ids, the model's own text shown as *withheld*
+when the citation check rejects it, and latency. Views: **Ask** (live), **Benchmark** (aggregate table, per-case filters,
+threshold scatter, training loss, recommendation) and **How it works** (pipeline and honest limits). Design notes:
+[DESIGN.md](DESIGN.md).
+
+- **Run locally:** `uv run python -m src serve` then open http://127.0.0.1:8828. Models load lazily on the first live ask
+  (up to about two minutes of torch import and loading on CPU) and unload after `TWIN_IDLE_SECONDS` (default 600) idle.
+  rag-base and rag-lora share one loaded model (adapter switched off for the baseline), so memory is one 135M model.
+  One generation at a time; a second request gets HTTP 429 with `Retry-After`.
+- **Container:** `docker compose up -d` (image `localhost:5000/twin-desk:latest`, port 127.0.0.1:8828, read-only root,
+  no-new-privileges, all capabilities dropped, pids limit, 1 GB; measured 93 MiB idle, about 550 MiB peak after a live ask). Both models and the trained adapter are baked into the
+  image at build time (`docker build` copies `artifacts/support-lora-adapter`, so train first); the container needs no
+  network and no volume. `portainer-stack.yaml` is the same stack for Portainer.
+- **Public demo:** a static build that replays recorded real answers (no model, no backend):
+  `uv run python scripts/export_demo_snapshot.py --live http://127.0.0.1:8828` then `uv run python scripts/build_demo.py`
+  (output in the git-ignored `demo-dist/`, published through the live-demos repository).
+- **Screenshots:** `shots/` (made with `node scripts/shoot.mjs`).
 
 ## Course setup
 

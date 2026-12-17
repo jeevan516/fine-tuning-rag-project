@@ -25,3 +25,7 @@ storage/
 solution/reports/*.json
 solution/reports/*.md
 !solution/reports/reference_evaluation.md
+demo-dist/
+demo-data/
+shots/.profile-*
+hf-cache/
