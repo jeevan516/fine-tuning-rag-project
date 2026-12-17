@@ -40,6 +40,7 @@ const ext = FORMAT === "webp" ? "webp" : "png";
 
 async function shoot(name, w, hgt, clipSel) {
   const overflow = await ev(`document.documentElement.scrollWidth - window.innerWidth`);
+  if (process.env.PROBE) console.log(name, await ev(`(()=>{const w=390;return [...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().width>390).slice(0,8).map(e=>e.tagName+'.'+e.className+' '+Math.round(e.getBoundingClientRect().right)).join(' | ')+' vw='+w+' sw='+document.documentElement.scrollWidth})()`));
   let clip;
   if (clipSel) {
     const r = await ev(`(()=>{const e=document.querySelector(${JSON.stringify(clipSel)});if(!e)return null;e.scrollIntoView({block:"start"});const b=e.getBoundingClientRect();return {x:b.left+scrollX,y:b.top+scrollY,w:b.width,h:b.height}})()`);
